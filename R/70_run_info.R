@@ -10,7 +10,23 @@
 # TRE. RUN_TRE/RUN_MOCK resolve its location into metadata_dir before the
 # analysis scripts run, so a missing dictionary fails the run early, not
 # after the models.
-file.copy(c("EXPORT_README.md", file.path(metadata_dir, "export_data_dictionary.csv")), out_dir, overwrite = TRUE)
+# Re-resolve the documentation sources at copy time: metadata_dir may be a
+# relative path that no longer resolves from the current working directory
+# (e.g. when 70 is sourced manually after a setwd). Copy whatever is found and
+# warn — never abort the run for a missing documentation copy.
+run_info_dict_candidates = c(
+  if (exists("metadata_dir")) file.path(metadata_dir, "export_data_dictionary.csv"),
+  file.path("../metadata", "export_data_dictionary.csv"),
+  file.path("metadata", "export_data_dictionary.csv"),
+  "export_data_dictionary.csv",
+  file.path("../../../data/metadata", "export_data_dictionary.csv"))
+run_info_dict = run_info_dict_candidates[file.exists(run_info_dict_candidates)]
+run_info_docs = c(if (file.exists("EXPORT_README.md")) "EXPORT_README.md",
+  if (length(run_info_dict)) run_info_dict[[1]])
+if (length(run_info_docs)) file.copy(run_info_docs, out_dir, overwrite = TRUE)
+if (!length(run_info_dict)) warning(
+  "export_data_dictionary.csv not found; export is missing the column dictionary. ",
+  "Place it beside R/ (metadata/) or at ../metadata/ and re-copy into ", out_dir)
 run_info = data.table(
   run_date = format(Sys.Date()),
   r_version = R.version.string,

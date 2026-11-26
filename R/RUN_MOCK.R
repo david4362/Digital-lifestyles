@@ -1,12 +1,17 @@
 # RUN_MOCK.R — local pipeline test. Run from R/:
 #   Rscript RUN_MOCK.R
-# Builds the mock data in memory (00_mock_data.R), then sources the analysis
-# scripts in the same order as RUN_TRE.R (20-75 plus 70_run_info.R, so the
-# local test covers the full run including the export self-documentation).
+# Builds generated test data in memory (00_mock_data.R), then sources the
+# analysis scripts in pipeline order (20-75 plus 78_review_analyses.R and
+# 70_run_info.R). Mock outputs are for testing only, not substantive results.
 # Outputs go to a throwaway tempdir; nothing here touches real data or the
 # TRE cache.
 
 source("00_mock_data.R")
+# This runner is a generated test fixture only, never a source of reported
+# results. Keep review-analysis bootstrap runtime small in this test path.
+Sys.setenv(DIGITAL_REVIEW_BOOTSTRAPS = Sys.getenv("DIGITAL_REVIEW_BOOTSTRAPS",
+  unset = "20"))
+Sys.setenv(DIGITAL_REVIEW_DATA_SCOPE = "Generated synthetic test fixture; not for reporting")
 cache_dir = file.path(tempdir(), "cache")
 # Same metadata resolution as RUN_TRE.R: the study metadata's canonical home
 # is the workspace level (data/metadata/); the repo carries a synced copy at
@@ -31,7 +36,7 @@ for (f in c("20_filter_participants.R", "30_time_estimate.R", "40_control_vars.R
     "67_mechanism.R", "68_volume_composition.R", "69_calls_diagnostics.R",
     "69_sample_representativeness.R", "71_social_cultural.R",
     "72_age_interaction.R", "73_calls_sociality.R", "74_social_spending.R",
-    "75_long_window.R", "70_run_info.R")) {
+    "75_long_window.R", "78_review_analyses.R", "70_run_info.R")) {
   message("--- ", f, " ---")
   source(f)
 }

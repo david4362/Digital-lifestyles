@@ -1,0 +1,102 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\title{Addendum to pre-registration:\\
+Digital lifestyles and consumption-based carbon emissions\\
+\large Mechanism, item-level, and identity analyses}
+\author{[Authors as in the original registration]}
+\date{September 2026}
+
+\begin{document}
+\maketitle
+
+\section{Relation to the original registration}
+This document supplements the original pre-registration of this study
+(OSF registration: [DOI/link], registered [date]). It does not modify any part
+of the original plan. Its purposes are (i) to disclose the analyses conducted
+between the original registration and this addendum, including deviations from
+the registered specifications, and (ii) to pre-register a set of additional
+analyses, suggested in part by coauthor discussion of preliminary results,
+\emph{before} any of them are conducted.
+
+\section{Analyses conducted since the original registration}
+\label{sec:conducted}
+Between the original registration and this addendum, a research assistant ran
+the pre-registered RQ1 and RQ2 analyses in the Trusted Research Environment.
+Two rounds of disclosure-controlled aggregate outputs were exported
+(approx.\ 2026-09-05 and 2026-09-16), and preliminary results were presented at
+an internal seminar (2026-09-08). The team therefore knows preliminary
+estimates for: the net gradient under stepwise covariate sets; the category
+decomposition in CO\textsubscript{2}e and SEK including placebos and
+equivalence tests; e-commerce budget-share and income-quintile analyses;
+heterogeneity by age band, gender, and urbanity; the E4 anchoring regressions;
+index reliability; and attrition/opt-out descriptives.
+
+\paragraph{Deviations from the registered specification (to be reported in the
+paper as such).}
+\begin{itemize}
+  \item Income was entered as quintile fixed effects rather than mean-centered
+    linear income, after the linear specification was judged insufficient to
+    rule out non-linear income confounding. Both specifications will be
+    reported.
+  \item The e-commerce budget-share analyses (share of total spending;
+    gradient conditional on all other spending) were not in the original plan
+    and will be labeled exploratory.
+\end{itemize}
+
+\section{Pre-registered additional analyses (not yet conducted)}
+None of the following has been run in any form at the time of this addendum.
+Unless stated otherwise, models, covariates, samples, winsorization, and
+inference follow the original registration; the exposure is the digital
+lifestyle index (per-SD primary, anchored per-hour alongside).
+
+\begin{enumerate}
+  \item \textbf{Item-level gradients.} Total CO\textsubscript{2}e regressed on
+    each of the 13 index items (z-scored) separately, full covariates;
+    Benjamini--Hochberg FDR correction within the 13-test family. Two named
+    directional contrasts, specified in advance: \emph{social media}
+    (q11b\_3), expected positive and loading on e-commerce-intensive goods
+    (advertising-exposure channel); \emph{gaming} (q11b\_5; console use
+    q11\_4), expected null or negative (the substitution-compatible,
+    at-home activity).
+  \item \textbf{Environmental self-identity (ESI).} ESI score built from the
+    three van der Werff items as in the team's previous study (reliability
+    reported). (i) ESI main effect on total CO\textsubscript{2}e added to the
+    RQ1 model; (ii) ESI~$\times$~index interaction on total
+    CO\textsubscript{2}e and on the e-commerce budget share, labeled
+    exploratory and acknowledged as power-limited; (iii) index gradient by
+    ESI tertile.
+  \item \textbf{Telework (E1).} (i) Association of telework frequency with
+    the index; (ii) change in the transport gradient when telework is added
+    to the model --- a direct test of the substitution channel.
+  \item \textbf{Overspending indicators (E1).} Association of the index with
+    ``bought something I could not afford'' and buy-now-pay-later frequency;
+    e-commerce share models with and without these as controls.
+  \item \textbf{E4-only exposure.} RQ1 and RQ2 models re-estimated with
+    device-reported screen time (hours/day) as the exposure on the
+    E4-reporting subsample.
+  \item \textbf{Bank-coverage check.} Regression of observed spending divided
+    by register income on the index. A non-null gradient would indicate
+    differential account coverage; in that case the budget-share results
+    carry the evidential weight for RQ2.
+  \item \textbf{Age flexibility.} RQ1 re-estimated with a natural cubic
+    spline in age (4~df) replacing age bands.
+\end{enumerate}
+
+\paragraph{Out of scope.} The endline wellbeing and stress items (E2, E3, E5)
+are reserved for a separate study and will not be related to consumption
+outcomes under this registration or the original one.
+
+\section{Verifiability}
+TRE activity is logged and export requests are dated; the git history of the
+analysis repository (\url{https://github.com/david4362/Digital-lifestyles})
+and the OSF timestamps of the original registration and this addendum provide
+independent verification that the analyses in Section~3 were specified before
+they were run.
+
+\end{document}

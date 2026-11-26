@@ -1,0 +1,25 @@
+"figure","exposure","outcome","specification","n","estimate","lower","upper","mean","unit","source"
+"directions","Digital-practice composite","social_cultural","Fully adjusted",4250,2015.87775647121,1345.6304971462,2686.12501579621,31274.4191161153,"SEK/year per index SD","social_cultural_group.csv"
+"directions","Digital-practice composite","transport","Fully adjusted",4250,684.712739271319,219.49718598327,1149.92829255937,20193.0415475662,"SEK/year per index SD","sek_table.csv"
+"directions","Digital-practice composite","ecom","Fully adjusted",4250,1946.91123402746,1235.82618023933,2657.9962878156,36183.2312227472,"SEK/year per index SD","sek_table.csv"
+"directions","Digital-practice composite","digital","Fully adjusted",4250,294.384241361995,126.977469740449,461.791012983542,7200.16828409487,"SEK/year per index SD","sek_table.csv"
+"directions","Digital-practice composite","social_cultural","Fully adjusted",4250,26.6850769486909,17.9583137999046,35.4118400974771,400.092426956355,"kg CO2e/year per index SD","social_cultural_group.csv"
+"directions","Digital-practice composite","transport","Fully adjusted",4250,65.2594442304628,13.4916501098298,117.027238351096,1189.08950304116,"kg CO2e/year per index SD","decomp_table.csv"
+"directions","Digital-practice composite","ecom","Fully adjusted",4250,28.139048294589,17.7335213709599,38.5445752182182,518.318378705546,"kg CO2e/year per index SD","decomp_table.csv"
+"directions","Digital-practice composite","digital","Fully adjusted",4250,1.69691467785027,0.732107756240472,2.66172159946008,41.485814080102,"kg CO2e/year per index SD","decomp_table.csv"
+"adjustment","Digital-practice composite
+N = 2,392; both leisure scores","co2e","Socioeconomic controls",2392,270.119268752526,163.42618048502,376.812357020032,NA,"kg CO2e/year per exposure SD","e1_leisure_mechanism.csv"
+"adjustment","Digital-practice composite
+N = 2,392; both leisure scores","co2e","Plus reported leisure",2392,242.142658759922,135.328237461051,348.957080058794,NA,"kg CO2e/year per exposure SD","e1_leisure_mechanism.csv"
+"adjustment","Digital-practice composite
+N = 2,392; both leisure scores","transport_co2e","Socioeconomic controls",2392,95.0769803333153,19.9873595574834,170.166601109147,NA,"kg CO2e/year per exposure SD","e1_leisure_mechanism.csv"
+"adjustment","Digital-practice composite
+N = 2,392; both leisure scores","transport_co2e","Plus reported leisure",2392,85.6814888440078,10.6544774321453,160.70850025587,NA,"kg CO2e/year per exposure SD","e1_leisure_mechanism.csv"
+"adjustment","Calls frequency
+N = 2,389; out-of-home/social score","co2e","Socioeconomic controls",2389,350.850602255782,247.194203481833,454.507001029731,NA,"kg CO2e/year per exposure SD","calls_social_activity_adjustment.csv"
+"adjustment","Calls frequency
+N = 2,389; out-of-home/social score","co2e","Plus reported leisure",2389,334.581419701644,228.095100020883,441.067739382405,NA,"kg CO2e/year per exposure SD","calls_social_activity_adjustment.csv"
+"adjustment","Calls frequency
+N = 2,389; out-of-home/social score","transport_co2e","Socioeconomic controls",2389,141.943238319103,67.4794027185941,216.407073919612,NA,"kg CO2e/year per exposure SD","calls_social_activity_adjustment.csv"
+"adjustment","Calls frequency
+N = 2,389; out-of-home/social score","transport_co2e","Plus reported leisure",2389,141.239438282249,64.723317890786,217.755558673712,NA,"kg CO2e/year per exposure SD","calls_social_activity_adjustment.csv"

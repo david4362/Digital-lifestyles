@@ -140,10 +140,10 @@ subset (Table~\ref{tab:representativeness-gradients}).
 		\toprule
 		Sample & $N$ & Spending, SEK/SD (95\% CI) & CO\textsubscript{2}e, kg/SD (95\% CI) \\
 		\midrule
-		Pooled & 4,250 & 9,690 (6,406--12,975) & 203.9 (140.7--267.2) \\
-		Random-frame subset & 1,645 & 9,085 (3,848--14,322) & 155.8 (50.0--261.5) \\
-		Green-area oversample & 2,605 & 10,058 (5,927--14,188) & 237.7 (162.2--313.1) \\
-		Random frame, sampling weighted & 1,645 & 10,655 (4,883--16,427) & 170.3 (54.3--286.3) \\
+		Pooled & 4,250 & 9,690 (6,406--12,975) & 223.5 (149.7--297.4) \\
+		Random-frame subset & 1,645 & 9,085 (3,848--14,322) & 171.4 (47.7--295.0) \\
+		Green-area oversample & 2,605 & 10,058 (5,927--14,188) & 261.0 (172.1--349.8) \\
+		Random frame, sampling weighted & 1,645 & 10,655 (4,883--16,427) & 182.6 (51.0--314.2) \\
 		\bottomrule
 	\end{tabular}}
 	\begin{flushleft}\footnotesize
@@ -262,7 +262,7 @@ to analysis status, not evidential quality.
 		Original registration & 13-item net gradient; grouped consumption decomposition and placebo; leisure mechanism; age, gender, and urbanity heterogeneity & stepwise\_table.csv; decomp\_table.csv; social\_cultural\_group.csv; equivalence\_table.csv; e1\_leisure\_mechanism.csv; het\_margins.csv \\
 		Post-registration correction & Preferred 11-item composite excluding e-commerce and online selling, with the registered 13-item composite retained as a sensitivity analysis & index\_variants.csv \\
 		Prospectively specified addendum & Item-level models; named social-media/gaming contrast; measured screen time; account coverage; telework; flexible age adjustment & item\_level.csv; item\_level\_joint.csv; social\_games.csv; e4\_index\_test.csv; account\_coverage.csv; e1\_transport\_work\_home.csv; age\_spline\_rq1.csv \\
-		Exploratory & Spending and volume--composition analyses; calls--sociality diagnostics; social-media/gaming category spending; longer-window travel; recruitment-stream and sampling-weight analyses & sek\_table.csv; volume\_composition.csv; calls\_social\_activity\_*.csv; social\_spending\_sek.csv; long\_window\_travel.csv; representativeness\_gradients.csv \\
+		Exploratory & Spending and volume--composition analyses; calls--sociality diagnostics; social-media/gaming category spending; longer-window travel; recruitment-stream and sampling-weight analyses & sek\_table.csv; volume\_composition.csv; calls\_social\_activity\_*.csv; social\_spending\_sek.csv; long\_window\_travel.csv; representativeness\_gradients.csv; review\_threshold\_sensitivity.csv; review\_accounting\_bootstrap.csv; review\_leisure\_adjustment\_bootstrap.csv; review\_leisure\_probability\_curves.csv \\
 		\bottomrule
 	\end{tabular}}
 \end{table}
@@ -273,9 +273,9 @@ definitions, stricter transaction coverage, flexible age adjustment, and DeSO
 fixed effects (Table~\ref{tab:robustness}). The DeSO specification excludes
 single-person areas and therefore uses a smaller, selected sample; it is a
 geographic-confounding sensitivity rather than a preferred estimate. Adding
-bank-account count reduced the main estimate from 204 to 182 kg per SD.
+bank-account count reduced the main estimate from 224 to 200 kg per SD.
 Restrictions to participants whose observed spending was 25--200\% and
-50--150\% of register income yielded 164 and 155 kg, respectively.
+50--150\% of register income yielded 179 and 172 kg, respectively.
 
 \begin{table}[htbp]
 	\centering
@@ -285,18 +285,50 @@ Restrictions to participants whose observed spending was 25--200\% and
 		\toprule
 		Specification & $N$ & kg CO\textsubscript{2}e/SD & 95\% CI \\
 		\midrule
-		Preferred 11-item composite & 4,250 & 203.9 & 140.7--267.2 \\
-		Registered 13-item composite & 4,250 & 237.2 & 173.3--301.2 \\
-		Composite excluding calls & 4,250 & 140.8 & 77.4--204.2 \\
-		Device-use half & 4,250 & 151.4 & 90.3--212.4 \\
-		Digital-activity half & 4,250 & 190.0 & 125.5--254.4 \\
-		First principal component & 4,205 & 207.3 & 142.4--272.2 \\
-		At least 6 valid months & 4,026 & 198.2 & 131.9--264.5 \\
-		At least 12 valid months & 3,795 & 191.6 & 123.9--259.4 \\
-		Natural spline for age & 4,250 & 205.5 & 142.1--268.8 \\
-		DeSO fixed effects & 3,258 & 254.6 & 162.7--346.5 \\
+		Preferred 11-item composite & 4,250 & 223.5 & 149.7--297.4 \\
+		Registered 13-item composite & 4,250 & 257.1 & 182.4--331.7 \\
+		Composite excluding calls & 4,250 & 155.4 & 81.5--229.4 \\
+		Device-use half & 4,250 & 161.3 & 89.0--233.6 \\
+		Digital-activity half & 4,250 & 212.3 & 137.0--287.6 \\
+		First principal component & 4,205 & 229.0 & 153.0--305.0 \\
+		At least 6 valid months & 4,026 & 219.6 & 142.0--297.1 \\
+		At least 12 valid months & 3,795 & 213.7 & 133.8--293.6 \\
+		Natural spline for age & 4,250 & 226.9 & 153.0--300.9 \\
+		DeSO fixed effects & 3,258 & 290.3 & 181.1--399.5 \\
 		\bottomrule
 	\end{tabular}
+\end{table}
+
+\subsection{Transaction-month threshold}
+A valid transaction month requires more than SEK 3,000 in observed spending. To
+check that this cut-off does not drive the results, we re-ran the fully adjusted
+headline models while varying the threshold from SEK 2,000 to SEK 4,000, in each
+case re-deriving the qualifying-month count and the analysis sample
+(\texttt{review\_threshold\_sensitivity.csv}). Both the emissions and the
+spending gradients were essentially flat across this range
+(Table~\ref{tab:threshold-sensitivity}); the preferred SEK 3,000 definition is
+not a special case.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Headline gradients by minimum transaction-month spending threshold.}
+	\label{tab:threshold-sensitivity}
+	\begin{tabular}{@{}lrrr@{}}
+		\toprule
+		Threshold & $N$ & CO\textsubscript{2}e, kg/SD (95\% CI) & Spending, SEK/SD (95\% CI) \\
+		\midrule
+		SEK 2,000 & 4,264 & 222.8 (149.3--296.3) & 9,613 (6,330--12,896) \\
+		SEK 2,500 & 4,258 & 224.9 (151.2--298.6) & 9,764 (6,482--13,046) \\
+		SEK 3,000 & 4,250 & 223.5 (149.7--297.4) & 9,690 (6,406--12,975) \\
+		SEK 3,500 & 4,245 & 223.7 (149.8--297.7) & 9,701 (6,419--12,984) \\
+		SEK 4,000 & 4,240 & 226.2 (152.2--300.2) & 9,929 (6,660--13,199) \\
+		\bottomrule
+	\end{tabular}
+	\begin{flushleft}\footnotesize
+		Note: SEK 3,000 is the preferred definition used throughout. Each row
+		re-derives the qualifying-month count and complete-case sample at the stated
+		threshold; models are fully adjusted (M5).
+	\end{flushleft}
 \end{table}
 
 Figure~\ref{fig:si-stepwise} shows the coefficient as adjustment variables are
@@ -306,7 +338,7 @@ common proportional scale.
 
 \begin{figure}[htbp]
 	\centering
-	\includegraphics[width=0.9\textwidth]{2026-10-22/publication_stepwise.pdf}
+	\includegraphics[width=0.9\textwidth]{2026-11-26/publication_stepwise.pdf}
 	\caption{Association between the digital-practice composite and annual
 		consumption-based emissions as adjustment variables are added. Points show
 		coefficients and lines show HC3 95\% confidence intervals. All models use
@@ -316,7 +348,7 @@ common proportional scale.
 
 \begin{figure}[htbp]
 	\centering
-	\includegraphics[width=0.92\textwidth]{2026-10-22/publication_co2_decomposition.pdf}
+	\includegraphics[width=0.92\textwidth]{2026-11-26/publication_co2_decomposition.pdf}
 	\caption{Change in annual consumption-based emissions per standard deviation
 		of the digital-practice composite, expressed as a percentage of each
 		category's mean. Points show fully adjusted coefficients and lines show HC3
@@ -330,12 +362,12 @@ Among 2,200 respondents with a usable phone reading, mean mobile screen time was
 4.39 hours per day (median 3.95; SD 2.41). The correlation with the digital
 lifestyle index was weak among the 2,082 respondents with both measures
 ($r=0.134$, $R^2=0.018$). In the fully adjusted complete-case subsample
-($N=1,969$), the screen-time estimate was inconclusive ($27$ kg
-CO\textsubscript{2}e per hour; 95\% CI: $-10$ to $64$; $p=0.148$). When both
-measures were standardized and entered jointly, the estimates were $233$ kg
-per index SD (95\% CI: $138$--$329$) and $29$ kg per screen-time SD
-(95\% CI: $-59$ to $117$). The standardized coefficient difference was
-$204$ kg (95\% CI: $66$--$343$; $p=0.004$), using their covariance in the
+($N=1,898$), the screen-time estimate was inconclusive ($28$ kg
+CO\textsubscript{2}e per hour; 95\% CI: $-15$ to $71$; $p=0.204$). When both
+measures were standardized and entered jointly, the estimates were $243$ kg
+per index SD (95\% CI: $125$--$361$) and $27$ kg per screen-time SD
+(95\% CI: $-74$ to $129$). The standardized coefficient difference was
+$215$ kg (95\% CI: $49$--$382$; $p=0.011$), using their covariance in the
 joint model (\texttt{e4\_index\_test.csv}). These intervals do not establish
 a negligible screen-time association. The comparison spans different constructs
 and measurement periods: baseline practice frequencies and a later one-week
@@ -355,20 +387,23 @@ therefore satisfies
 \beta_Y=\bar I\beta_S+\bar S\beta_I+
 \beta_{(I-\bar I)(S-\bar S)}.
 \]
-The estimated components are 196.1 kg per SD for spending at mean intensity,
-26.9 kg for intensity at mean spending, and $-19.1$ kg for the centered-product
-remainder, summing to the 203.9 kg headline coefficient. These are monetary
+The estimated components are 203.8 kg per SD for spending at mean intensity,
+31.9 kg for intensity at mean spending, and $-12.1$ kg for the centered-product
+remainder, summing to the 223.5 kg headline coefficient. These are monetary
 accounting components, not physical consumption quantities or causal pathways.
-The intensity gradient is uncertain ($p=0.167$); no joint uncertainty interval
-for the remainder or component shares is available in this export. The negative
+A participant bootstrap (1,000 resamples; \texttt{review\_accounting\_bootstrap.csv})
+gives 95\% intervals of 149--291 kg for the headline, 148--262 kg for the spending
+component (91\%), $-17$ to 84 kg for the intensity component (14\%), and $-37$ to
+14 kg for the remainder ($-5$\%); the three components sum to the headline in every
+resample. The intensity gradient is uncertain ($p=0.213$). The negative
 remainder also means the first two components are not complementary percentages
 of the headline coefficient.
 
 \subsection{Reported leisure activities}
 The attenuation comparisons use identical participants before and after adding
 the activity scores. For example, the total-emissions coefficient changes from
-237.8 to 213.2 kg per index SD, and $100(237.8-213.2)/237.8$ is approximately
-10.3\%. This is a change in an estimated association, not a reduction in an
+270.1 to 242.1 kg per index SD, and $100(270.1-242.1)/270.1$ is approximately
+10.4\%. This is a change in an estimated association, not a reduction in an
 individual's emissions. Leisure covers the year before endline, while outcomes
 use transaction months before baseline; stability across these periods has not
 been verified.
@@ -380,14 +415,52 @@ been verified.
 		\toprule
 		Outcome & Additional adjustment & kg CO\textsubscript{2}e/SD & 95\% CI & Attenuation \\
 		\midrule
-		Transport & None & 62.7 & 10.4--115.1 & 0.0\% \\
-		Transport & Out-of-home/social & 61.6 & 9.3--113.9 & 1.8\% \\
-		Transport & Both composites & 56.7 & 4.4--109.0 & 9.6\% \\
-		Total emissions & None & 237.8 & 147.9--327.7 & 0.0\% \\
-		Total emissions & Out-of-home/social & 227.4 & 137.9--316.9 & 4.4\% \\
-		Total emissions & Both composites & 213.2 & 123.1--303.2 & 10.3\% \\
+		Transport & None & 95.1 & 20.0--170.2 & 0.0\% \\
+		Transport & Out-of-home/social & 93.1 & 18.1--168.1 & 2.1\% \\
+		Transport & Both composites & 85.7 & 10.7--160.7 & 9.9\% \\
+		Total emissions & None & 270.1 & 163.4--376.8 & 0.0\% \\
+		Total emissions & Out-of-home/social & 258.9 & 152.6--365.1 & 4.2\% \\
+		Total emissions & Both composites & 242.1 & 135.3--349.0 & 10.4\% \\
 		\bottomrule
 	\end{tabular}
+\end{table}
+
+A paired participant bootstrap (\texttt{review\_leisure\_adjustment\_bootstrap.csv};
+1,000 resamples), resampling the same individuals within each comparison, gives the
+total-emissions attenuation as 10.4\% (95\% CI: 4.1--19.6) and the transport
+attenuation as 9.9\% (95\% CI: $-3.0$--45.6).
+
+\subsection{Adjusted probabilities of reported activities}
+To make the leisure associations more intuitive, we fitted proportional-odds
+ordinal models for three preselected endline activities and estimated the
+adjusted probability of doing each at least monthly (response $\geq 5$),
+standardized over the observed covariate distribution, at the 5th and 95th
+percentiles of the index (\texttt{review\_leisure\_probability\_curves.csv};
+contrasts in \texttt{review\_leisure\_probability\_contrasts.csv}). The adjusted
+probability increased with the index for all three activities
+(Table~\ref{tab:leisure-probabilities}); a binary at-least-monthly threshold
+model gave consistent estimates
+(\texttt{review\_leisure\_monthly\_binary\_sensitivity.csv}).
+
+\begin{table}[htbp]
+	\centering
+	\caption{Adjusted probability of at-least-monthly activity across the index.}
+	\label{tab:leisure-probabilities}
+	\begin{tabular}{@{}lrrr@{}}
+		\toprule
+		Activity & P(index P5) & P(index P95) & Difference (pp, 95\% CI) \\
+		\midrule
+		Sports event & 9.2\% & 15.5\% & +6.3 (3.6--9.0) \\
+		Cultural event & 23.4\% & 30.8\% & +7.4 (3.0--11.9) \\
+		Dinner guests & 34.5\% & 46.8\% & +12.3 (6.8--17.7) \\
+		\bottomrule
+	\end{tabular}
+	\begin{flushleft}\footnotesize
+		Note: Adjusted probabilities from proportional-odds models ($N=2,474$),
+		standardized over the observed covariate distribution and evaluated at the
+		5th and 95th index percentiles; delta-method intervals. These analyses were
+		exploratory.
+	\end{flushleft}
 \end{table}
 
 \subsection{Registered social and cultural consumption group}
@@ -443,9 +516,9 @@ largest gradients were for inviting dinner guests and attending sports events.
 \end{table}
 
 On the common sample ($N=2,389$), adding the activity composite reduced the
-calls coefficient for total emissions from 325.1 to 310.2 kg per SD (4.6\%)
+calls coefficient for total emissions from 350.9 to 334.6 kg per SD (4.6\%)
 and for restaurant emissions from 27.3 to 24.4 kg (10.7\%). The transport
-coefficient did not attenuate (116.2 without and 116.8 kg with the composite).
+coefficient did not attenuate (141.9 without and 141.2 kg with the composite).
 These are descriptive adjustments, not causal mediation estimates.
 
 \subsection{Social-media and gaming spending profiles}
@@ -481,7 +554,7 @@ transport spending and higher digital-service spending.
 \subsection{Detailed spending profile}
 \begin{figure}[htbp]
 	\centering
-	\includegraphics[width=0.92\textwidth]{2026-10-22/publication_spending_decomposition.pdf}
+	\includegraphics[width=0.92\textwidth]{2026-11-26/publication_spending_decomposition.pdf}
 	\caption{Detailed annual spending gradients per index SD, expressed as
 		percentages of category means. Points show fully adjusted coefficients
 		with HC3 95\% confidence intervals; grey denotes intervals that include
@@ -506,9 +579,9 @@ but just outside the conventional 5\% threshold in the longer window.
 		\toprule
 		Outcome & Metric & Window & Per SD (95\% CI) & $p$ \\
 		\midrule
-		Aviation & kg CO\textsubscript{2}e/year & 24 months & 18.0 ($-21.4$--57.5) & 0.370 \\
-		Aviation & kg CO\textsubscript{2}e/year & 12 months & 14.6 ($-26.3$--55.5) & 0.484 \\
-		Travel & kg CO\textsubscript{2}e/year & 24 months & 15.4 ($-0.1$--30.9) & 0.052 \\
+		Aviation & kg CO\textsubscript{2}e/year & 24 months & 27.8 ($-37.8$--93.5) & 0.406 \\
+		Aviation & kg CO\textsubscript{2}e/year & 12 months & 26.0 ($-44.0$--96.1) & 0.467 \\
+		Travel & kg CO\textsubscript{2}e/year & 24 months & 15.2 ($-0.3$--30.7) & 0.054 \\
 		Travel & kg CO\textsubscript{2}e/year & 12 months & 15.1 ($-3.2$--33.3) & 0.106 \\
 		Aviation & SEK/year & 24 months & 168 ($-228$--563) & 0.406 \\
 		Aviation & SEK/year & 12 months & 157 ($-266$--579) & 0.467 \\
@@ -525,16 +598,16 @@ but just outside the conventional 5\% threshold in the longer window.
 \end{table}
 
 \subsection{Heterogeneity}
-Adjusted subgroup estimates were $150$, $263$, $232$, and $561$ kg per SD for
+Adjusted subgroup estimates were $156$, $306$, $239$, and $446$ kg per SD for
 ages 18--29, 30--44, 45--64, and 65+, respectively. The oldest-group estimate
-was imprecise (95\% CI: $-544$ to $1,665$). Interactions were not statistically
-significant for gender ($p=0.134$) or major-city residence ($p=0.323$).
+was imprecise (95\% CI: $-783$ to $1,675$). Interactions were not statistically
+significant for gender ($p=0.143$) or major-city residence ($p=0.358$).
 The formal joint test of the three composite-by-age-band interaction terms was
-also not statistically significant ($F_{3,4232}=1.07$, $p=0.360$).
+also not statistically significant ($F_{3,4232}=1.15$, $p=0.329$).
 
 \begin{figure}[htbp]
 	\centering
-	\includegraphics[width=\textwidth]{2026-10-13/het_plot.png}
+	\includegraphics[width=\textwidth]{2026-11-26/het_plot.png}
 	\caption{Fully adjusted digital-practice gradients by age group, gender, and
 		major-city residence. Points show subgroup coefficients and HC3 95\%
 		confidence intervals.}

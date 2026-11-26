@@ -22,11 +22,19 @@ cache_files = c("monthly_kr.parquet", "monthly_co2e.parquet", "transactions_long
 # pipeline at chalmers/digital_lifestyles/metadata/ — copy it over when
 # syncing the scripts. Fail fast: 70 copies the dictionary into the export,
 # so a missing metadata copy must stop the run here, not after the models.
-metadata_candidates = file.path(c("../metadata", "../../../data/metadata"), "export_data_dictionary.csv")
-metadata_dir = dirname(metadata_candidates[file.exists(metadata_candidates)][1])
-if (is.na(metadata_dir)) stop(
-  "Study metadata not found: expected a copy next to the pipeline (../metadata/) or the workspace original (../../../data/metadata/). ",
-  "Copy <workspace>/data/metadata/ to chalmers/digital_lifestyles/metadata/ in the TRE before running.")
+metadata_candidates = c(
+  file.path("../metadata", "export_data_dictionary.csv"),
+  file.path("metadata", "export_data_dictionary.csv"),
+  "export_data_dictionary.csv",
+  file.path("../../../data/metadata", "export_data_dictionary.csv")
+)
+available_metadata = metadata_candidates[file.exists(metadata_candidates)]
+if (!length(available_metadata)) stop(
+  "Study data dictionary not found. Expected ../metadata/export_data_dictionary.csv, ",
+  "metadata/export_data_dictionary.csv, export_data_dictionary.csv in the current R/ folder, ",
+  "or the workspace copy at ../../../data/metadata/export_data_dictionary.csv. ",
+  "Copy the file into the current R/ folder or copy the complete metadata/ folder beside R/.")
+metadata_dir = dirname(available_metadata[[1]])
 
 if (all(file.exists(file.path(cache_dir, cache_files)))) {
   message("Cache complete — reading parquet")
@@ -36,6 +44,11 @@ if (all(file.exists(file.path(cache_dir, cache_files)))) {
   source("10_load_data.R")
 }
 
+# Review analyses use DIGITAL_REVIEW_THRESHOLDS (comma-separated SEK values,
+# default 2000,2500,3000,3500,4000), DIGITAL_REVIEW_BOOTSTRAPS (default 1000),
+# and DIGITAL_REVIEW_SEED (default 20261125). Substantive review results must
+# be generated with the linked TRE data, not the mock fixture.
+Sys.setenv(DIGITAL_REVIEW_DATA_SCOPE = "TRE linked data; aggregate exports only")
 for (f in c("20_filter_participants.R", "30_time_estimate.R", "40_control_vars.R",
     "41_model_check.R", "42_stepwise.R", "43_decomposition.R", "44_presentation_figures.R",
     "45_sample_desc.R", "46_heterogeneity.R", "47_sek.R", "48_equivalence.R",
@@ -48,7 +61,8 @@ for (f in c("20_filter_participants.R", "30_time_estimate.R", "40_control_vars.R
     "67_mechanism.R", "68_volume_composition.R", "69_calls_diagnostics.R",
     "69_sample_representativeness.R", "71_social_cultural.R",
     "72_age_interaction.R", "73_calls_sociality.R", "74_social_spending.R",
-    "75_long_window.R", "76_publication_figures.R", "70_run_info.R")) {
+    "75_long_window.R", "76_publication_figures.R", "78_review_analyses.R",
+    "70_run_info.R")) {
   message("--- ", f, " ---")
   source(f)
 }
