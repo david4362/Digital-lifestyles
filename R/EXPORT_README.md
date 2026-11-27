@@ -171,6 +171,16 @@ available, current aviation factor, thresholds, bootstrap settings, and data
 scope. `review_aviation_refresh_comparison.csv` compares the October 22 export
 to the current export where matching category rows exist.
 
+`79_reviewer_additions.R` runs after `78` and writes four further aggregate
+outputs: `review_sociality_split_sample.csv` (sociality signature derived in the
+green oversample and tested out of sample in the random frame),
+`review_financial_outcomes.csv` (observed spending / disposable income, a
+savings proxy, and emissions per 100,000 SEK of income),
+`review_income_scale.csv` (disposable-income gradient per index SD, for an
+interpretable scale), and `review_random_primary_headline.csv` plus
+`review_random_primary_decomposition.csv` (headline and grouped decomposition on
+the random-frame subset, for treating the random frame as the primary sample).
+
 Run the complete pipeline from `R/` in the TRE with `Rscript RUN_TRE.R` after
 syncing this repository and its `metadata/` copy. `RUN_MOCK.R` also sources
 script 78 with 20 bootstrap replicates by default solely to test code paths;
