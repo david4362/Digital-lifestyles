@@ -81,6 +81,43 @@ add_sociality[, confirmed_in_random := selected_in_green &
 add_sociality[, analysis_status := "Exploratory split-sample sociality replication"]
 review_write(add_sociality, "review_sociality_split_sample.csv")
 
+# Pre-specified, theory-driven contrast: communicative practices (calls +
+# social media) versus solitary practices (streaming + gaming). The two
+# composites are standardized on the shared split-sample set so green and
+# random are on the same scale, fitted separately in each stream, and fitted
+# jointly in the random frame as the out-of-sample confirmation. This version
+# does not select items from data, so it is robust to having already seen the
+# pooled results.
+add_comm_items = intersect(c("q11b_2", "q11b_3"), add_items)
+add_sol_items = intersect(c("q11b_1", "q11b_5"), add_items)
+if (length(add_comm_items) == 2L && length(add_sol_items) == 2L) {
+  add_std = function(x) {
+    s = sd(x, na.rm = TRUE)
+    if (!is.finite(s) || s == 0) return(x - mean(x, na.rm = TRUE))
+    (x - mean(x, na.rm = TRUE)) / s
+  }
+  add_soc[, communicative := add_std(rowMeans(.SD)), .SDcols = add_comm_items]
+  add_soc[, solitary := add_std(rowMeans(.SD)), .SDcols = add_sol_items]
+  add_green_ps = add_soc[stream == "Green-area oversample"]
+  add_random_ps = add_soc[stream == "Random frame"]
+  add_prespec = rbindlist(list(
+    add_model(add_green_ps, "co2e", "communicative", review_covariates,
+      "Green discovery", "Pre-specified communicative composite (calls + social media)"),
+    add_model(add_green_ps, "co2e", "solitary", review_covariates,
+      "Green discovery", "Pre-specified solitary composite (streaming + gaming)"),
+    add_model(add_random_ps, "co2e", "communicative", review_covariates,
+      "Random confirmation", "Pre-specified communicative composite (calls + social media)"),
+    add_model(add_random_ps, "co2e", "solitary", review_covariates,
+      "Random confirmation", "Pre-specified solitary composite (streaming + gaming)"),
+    add_model(add_random_ps, "co2e", "communicative", c("solitary", review_covariates),
+      "Random confirmation (mutually adjusted)", "Pre-specified composites entered jointly"),
+    add_model(add_random_ps, "co2e", "solitary", c("communicative", review_covariates),
+      "Random confirmation (mutually adjusted)", "Pre-specified composites entered jointly")
+  ))
+  add_prespec[, analysis_status := "Pre-specified communicative-vs-solitary split-sample contrast"]
+  review_write(add_prespec, "review_sociality_prespecified.csv")
+}
+
 # ---------------------------------------------------------------------------
 # (3) Financial outcomes that net out "more money": observed spending relative
 # to disposable income, a savings proxy, and emissions per SEK of income.
