@@ -1,0 +1,13 @@
+label,response,term,n,estimate,se,p,lo,hi,analysis_status,model_status
+Children = FALSE,co2e,communicative,3910,391.765813610783,36.1574376152335,5.67494263699925e-27,320.897235884926,462.634391336641,Sociality gradient within household strata,Fitted
+Children = FALSE,co2e,solitary,3910,-98.7420952467527,40.2120657682366,0.0141109213468128,-177.557744152496,-19.926446341009,Sociality gradient within household strata,Fitted
+Children = TRUE,co2e,communicative,328,185.226549915429,193.893064097191,0.340159560902116,-194.803855715065,565.256955545923,Sociality gradient within household strata,Fitted
+Children = TRUE,co2e,solitary,328,-211.183679558931,224.782738232701,0.348195554363359,-651.757846495026,229.390487377164,Sociality gradient within household strata,Fitted
+Age 18-29,co2e,communicative,2166,284.480638804677,40.7412304210248,3.84602986342396e-12,204.627827179469,364.333450429886,Sociality gradient within age strata,Fitted
+Age 18-29,co2e,solitary,2166,-84.2950364328123,41.6805840999708,0.0432580257019928,-165.988981268755,-2.60109159686945,Sociality gradient within age strata,Fitted
+Age 30-44,co2e,communicative,1614,497.4443402184,68.093962155773,4.34812558677386e-13,363.980174393085,630.908506043715,Sociality gradient within age strata,Fitted
+Age 30-44,co2e,solitary,1614,-113.86655463558,80.243399962011,0.156089656243713,-271.143618561121,43.4105092899618,Sociality gradient within age strata,Fitted
+Age 45-64,co2e,communicative,441,399.346247732265,132.450528593745,0.00272291724506015,139.743211688524,658.949283776006,Sociality gradient within age strata,Fitted
+Age 45-64,co2e,solitary,441,-287.612780292546,132.980517173468,0.0311108182562104,-548.254593952542,-26.9709666325493,Sociality gradient within age strata,Fitted
+Age 65+,co2e,communicative,17,,,,,,Sociality gradient within age strata,Not fit: fewer than 50 observations
+Age 65+,co2e,solitary,17,,,,,,Sociality gradient within age strata,Not fit: fewer than 50 observations

@@ -1,0 +1,6 @@
+component,point_estimate,bootstrap_median,lower_95,upper_95,valid_replicates,requested_replicates,analysis_status,share_of_headline_pct,share_lower_95_pct,share_upper_95_pct,sample_n
+headline,223.546513525876,222.393913501999,149.135420893794,291.258721504385,1000,1000,Exploratory uncertainty analysis for spending/intensity accounting,,,,4392
+spending_component,203.807756387627,200.836611061256,147.82523132658,261.616463078567,1000,1000,Exploratory uncertainty analysis for spending/intensity accounting,91.1701789364011,71.5069003493776,117.805634815841,4392
+intensity_component,31.8549826107641,31.9456739194935,-16.6832284142867,84.4548649823957,1000,1000,Exploratory uncertainty analysis for spending/intensity accounting,14.2498230495001,-9.55680006705821,33.6919266789191,4392
+residual,-12.1162254725153,-12.5447769572741,-36.8742173120203,13.6198950432689,1000,1000,Exploratory uncertainty analysis for spending/intensity accounting,-5.42000198590118,-20.175186716339,6.49234262512427,4392
+sum_error,0,0,0,0,1000,1000,Exploratory uncertainty analysis for spending/intensity accounting,,,,4392

@@ -1,0 +1,5 @@
+label,response,term,n,estimate,se,p,lo,hi,analysis_status,model_status
+Communicative x children,co2e,communicative:childrenTRUE,4238,-111.500446767509,193.599702790941,0.56469120402413,-490.955864237753,267.954970702736,Exploratory sociality moderation test,Fitted
+Solitary x children,co2e,solitary:childrenTRUE,4238,-63.1856342700696,177.773995169159,0.722287663283727,-411.62266480162,285.251396261481,Exploratory sociality moderation test,Fitted
+Communicative x young (18-29),co2e,communicative:youngTRUE,4238,-233.099349248505,70.8224313388401,0.00100537821809651,-371.911314672632,-94.2873838243788,Exploratory sociality moderation test,Fitted
+Social media x young (dating-age test),co2e,social_media:youngTRUE,4238,-137.563621280922,68.3583223932519,0.0442422190128605,-271.545933171696,-3.58130939014819,Exploratory dating-channel moderation test,Fitted

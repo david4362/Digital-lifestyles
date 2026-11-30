@@ -1,0 +1,12 @@
+model_term,source,construction,role,model_formula
+index,Baseline q11/q11b items; 11-item main composite,"Analysis-sample item z-scores, answered-item mean, then sample z-score",Exposure,"""co2e~age+gender+income+income_scb+income_bank+density+index+hh_size+children+education+major_city"""
+age,Demographics register age,Mean-centered age in years; linear in M5,M5 adjustment,"""co2e~age+gender+income+income_scb+income_bank+density+index+hh_size+children+education+major_city"""
+gender,Demographics register gender,Categorical factor,M5 adjustment,"""co2e~age+gender+income+income_scb+income_bank+density+index+hh_size+children+education+major_city"""
+income,Latest user-profile income-level,"log1p(income-level), mean-centered",M5 adjustment,"""co2e~age+gender+income+income_scb+income_bank+density+index+hh_size+children+education+major_city"""
+income_scb,SCB DispInk04 disposable income,"log1p(max(DispInk04, 0)), mean-centered",M5 adjustment,"""co2e~age+gender+income+income_scb+income_bank+density+index+hh_size+children+education+major_city"""
+income_bank,Konsumtionskollen incoming bank transactions,"log1p(mean monthly bank inflow), mean-centered",M5 adjustment,"""co2e~age+gender+income+income_scb+income_bank+density+index+hh_size+children+education+major_city"""
+education,SCB Sun2020Niva education level,"Five-level factor from SUN2020Niva cut points 300, 400, 500, 600",M5 adjustment,"""co2e~age+gender+income+income_scb+income_bank+density+index+hh_size+children+education+major_city"""
+hh_size,Latest user-profile adult + child counts,profile.field_profile_household_adults + profile.field_profile_household_children,M5 adjustment,"""co2e~age+gender+income+income_scb+income_bank+density+index+hh_size+children+education+major_city"""
+children,Latest user-profile child count,Factor(profile.field_profile_household_children > 0),M5 adjustment,"""co2e~age+gender+income+income_scb+income_bank+density+index+hh_size+children+education+major_city"""
+density,SCB population density,"log(SCB density), mean-centered",M5 adjustment,"""co2e~age+gender+income+income_scb+income_bank+density+index+hh_size+children+education+major_city"""
+major_city,Demographics postort,"Indicator for Stockholm, Gothenburg, or Malmo",M5 adjustment,"""co2e~age+gender+income+income_scb+income_bank+density+index+hh_size+children+education+major_city"""
