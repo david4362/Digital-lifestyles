@@ -1,0 +1,7 @@
+stream,stage,stream,n_records,n_both_frame_flags,n_age_known,min_age,max_age,n_age_45_plus,share_age_45_plus,n_age_65_plus,age_limit_inferred,interpretation,analysis_status
+Random frame,Invitation frame,Random frame,80000,0,80000,18,65,30082,0.376025,1518,FALSE,Descriptive age distribution only; verify eligibility in invitation protocol.,Recruitment-frame documentation; not an age-cap test
+Green-area oversample,Invitation frame,Green-area oversample,96000,0,96000,18,39,0,0,0,FALSE,Descriptive age distribution only; verify eligibility in invitation protocol.,Recruitment-frame documentation; not an age-cap test
+Random frame,Baseline respondents,Random frame,5474,0,5474,18,65,2376,0.434051881622214,136,FALSE,Descriptive age distribution only; verify eligibility in invitation protocol.,Recruitment-frame documentation; not an age-cap test
+Green-area oversample,Baseline respondents,Green-area oversample,6445,0,6445,18,39,0,0,0,FALSE,Descriptive age distribution only; verify eligibility in invitation protocol.,Recruitment-frame documentation; not an age-cap test
+Random frame,Main M5 sample,Random frame,1645,0,1645,18,65,460,0.279635258358663,18,FALSE,Descriptive age distribution only; verify eligibility in invitation protocol.,Recruitment-frame documentation; not an age-cap test
+Green-area oversample,Main M5 sample,Green-area oversample,2605,0,2605,18,39,0,0,0,FALSE,Descriptive age distribution only; verify eligibility in invitation protocol.,Recruitment-frame documentation; not an age-cap test

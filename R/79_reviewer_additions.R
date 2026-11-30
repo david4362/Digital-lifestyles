@@ -123,7 +123,9 @@ if (length(add_comm_items) == 2L && length(add_sol_items) == 2L) {
 # Income covariates are dropped to avoid conditioning on the denominator.
 # ---------------------------------------------------------------------------
 add_spend = kr_annual[, .(spend_total = sum(y, na.rm = TRUE)), by = aid]
-add_income = review_controls[, .(aid, disp_income = DispInk04)]
+# SCB DispInk04 is in hundreds of SEK; convert to kronor so the ratio, savings
+# proxy, and income scale are in plain SEK and comparable to observed spending.
+add_income = review_controls[, .(aid, disp_income = DispInk04 * 100)]
 add_fin_cols = c("aid", "co2e", "index", review_covariates)
 add_fin = merge(analysis_data[, ..add_fin_cols], add_spend, by = "aid",
   all = FALSE, sort = FALSE)

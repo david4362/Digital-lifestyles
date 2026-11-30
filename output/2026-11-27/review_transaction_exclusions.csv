@@ -1,0 +1,7 @@
+item,role
+da_credit_kr,Excluded from qualifying-month spending total
+savings_kr,Excluded from qualifying-month spending total
+transaction_kr,Excluded from qualifying-month spending total
+exclude_kr,Excluded from qualifying-month spending total
+rent_kr,Excluded from emission-relevant spending denominator; no rent CO2e factor
+da_credit,No CO2e mirror; excluded from CO2e category totals

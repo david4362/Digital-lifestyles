@@ -1,0 +1,3 @@
+outcome,contrast,n,estimate,se,p,lo,hi,analysis_status
+co2e,Green-area minus random-frame slope,4250,31.3851339191659,76.638311220718,0.68217677725891,-118.825956073441,181.596223911773,Exploratory index-by-stream slope test
+spend_total,Green-area minus random-frame slope,4250,-2809.83620915223,3343.8795663806,0.400791983531314,-9363.8401592582,3744.16774095374,Exploratory index-by-stream slope test
