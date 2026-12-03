@@ -1,5 +1,5 @@
 % Supplementary Information — Beyond screen time
-\documentclass[11pt,a4paper]{article}
+\documentclass[12pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[english]{babel}
@@ -16,7 +16,9 @@
 
 \title{Supplementary Information:\\
 Beyond screen time: linking digital practices to spending and carbon footprints}
-\author{David Andersson \and Mikael Eriksson \and Matthias Lehner}
+\author{David Andersson and Mikael Eriksson$^{1}$, Matthias Lehner$^{2}$\\[0.4em]
+\small $^{1}$Chalmers Next Labs, Gothenburg, Sweden\\
+\small $^{2}$The International Institute for Industrial Environmental Economics (IIIEE), Lund University, Lund, Sweden}
 \date{\today}
 
 \begin{document}
@@ -262,7 +264,7 @@ to analysis status, not evidential quality.
 		Original registration & 13-item net gradient; grouped consumption decomposition and placebo; leisure mechanism; age, gender, and urbanity heterogeneity & stepwise\_table.csv; decomp\_table.csv; social\_cultural\_group.csv; equivalence\_table.csv; e1\_leisure\_mechanism.csv; het\_margins.csv \\
 		Post-registration correction & Preferred 11-item composite excluding e-commerce and online selling, with the registered 13-item composite retained as a sensitivity analysis & index\_variants.csv \\
 		Prospectively specified addendum & Item-level models; named social-media/gaming contrast; measured screen time; account coverage; telework; flexible age adjustment & item\_level.csv; item\_level\_joint.csv; social\_games.csv; e4\_index\_test.csv; account\_coverage.csv; e1\_transport\_work\_home.csv; age\_spline\_rq1.csv \\
-		Exploratory & Spending and volume--composition analyses; calls--sociality diagnostics; social-media/gaming category spending; longer-window travel; recruitment-stream and sampling-weight analyses & sek\_table.csv; volume\_composition.csv; calls\_social\_activity\_*.csv; social\_spending\_sek.csv; long\_window\_travel.csv; representativeness\_gradients.csv; review\_threshold\_sensitivity.csv; review\_accounting\_bootstrap.csv; review\_leisure\_adjustment\_bootstrap.csv; review\_leisure\_probability\_curves.csv \\
+		Exploratory & Spending and volume--composition analyses; calls--sociality diagnostics; social-media/gaming category spending; longer-window travel; stream and household/age robustness; reviewer-requested scale and income outcomes & sek\_table.csv; volume\_composition.csv; calls\_social\_activity\_*.csv; social\_spending\_sek.csv; long\_window\_travel.csv; representativeness\_gradients.csv; review\_*.csv \\
 		\bottomrule
 	\end{tabular}}
 \end{table}
@@ -619,23 +621,24 @@ also not statistically significant ($F_{3,4232}=1.15$, $p=0.329$).
 		confidence intervals.}
 \end{figure}
 
-\section{Out-of-sample confirmation and additional reviewer analyses}
+\section{Cross-stream replication and additional reviewer analyses}
 
-\subsection{Split-sample confirmation of the sociality signature}
-The item-level sociality pattern was exploratory. To guard against an
-after-the-fact selection, we used the two disjoint recruitment streams as
-discovery and confirmation samples: the green-area oversample identifies the
-contributing practices, and the untouched random frame tests them. Among the
-eleven items, only calls and social media reproduced significant positive
-gradients in the random frame (calls $425$ kg per SD, $p<0.001$; social media
-$189$ kg, $p=0.001$); device and ownership items did not confirm. Summarizing
-the pattern, a communicative composite (calls + social media) and a solitary
+\subsection{Cross-stream comparison of the sociality signature}
+The item-level sociality pattern was identified exploratorily in the pooled
+sample. We compared item-level estimates across the two disjoint recruitment
+streams. Because the pooled results had already been examined, the random-frame
+analysis is a cross-stream replication, not an independent holdout test. Among
+the eleven items, only calls and social media showed significant positive
+gradients in the random-frame subsample (calls $425$ kg per SD, $p<0.001$;
+social media $189$ kg, $p=0.001$); device and ownership items did not show
+significant positive gradients. Summarizing the pattern, a communicative
+composite (calls + social media) and a solitary
 composite (streaming + gaming), each standardized on the shared split-sample
 set, gave the estimates in Table~\ref{tab:sociality-split}. The communicative
 composite is large and significant in both streams and dominates the solitary
-composite when the two are entered jointly in the random frame. These analyses
-are exploratory in origin but confirmed out of sample; they are not presented as
-preregistered.
+composite when the two are entered jointly in the random-frame subsample. These
+analyses are exploratory and are not presented as preregistered or independent
+confirmation.
 
 \begin{table}[htbp]
 	\centering
@@ -646,26 +649,25 @@ preregistered.
 		\toprule
 		Composite & Sample & kg CO\textsubscript{2}e/SD & 95\% CI \\
 		\midrule
-		Communicative & Green (discovery) & 383 & 291--474 \\
-		Solitary & Green (discovery) & $-99$ & $-193$--$-6$ \\
-		Communicative & Random (confirmation) & 399 & 285--512 \\
-		Solitary & Random (confirmation) & $-134$ & $-270$--2 \\
-		Communicative & Random, mutually adjusted & 411 & 299--523 \\
-		Solitary & Random, mutually adjusted & $-171$ & $-302$--$-40$ \\
+		Communicative & Green-area oversample & 383 & 291--474 \\
+		Solitary & Green-area oversample & $-99$ & $-193$--$-6$ \\
+		Communicative & Random-frame subsample & 399 & 285--512 \\
+		Solitary & Random-frame subsample & $-134$ & $-270$--2 \\
+		Communicative & Random frame, mutually adjusted & 411 & 299--523 \\
+		Solitary & Random frame, mutually adjusted & $-171$ & $-302$--$-40$ \\
 		\bottomrule
 	\end{tabular}
 	\begin{flushleft}\footnotesize
 		Note: Fully adjusted (M5) HC3 estimates. Composites standardized on the
 		shared complete-case split-sample set. Green $N=2{,}579$; random $N=1{,}626$.
-		Exploratory, out-of-sample confirmed.
+		Exploratory cross-stream comparison; not an independent holdout test.
 	\end{flushleft}
 \end{table}
 
 \subsection{Robustness of the sociality signature to household composition and life stage}
-The communicative gradient was not an artifact of household composition or life
-stage (Table~\ref{tab:sociality-strata}). It was positive and significant among
-participants without children and within every adequately powered age band, and
-largest at ages 30--44 rather than among the youngest. In formal moderation
+The communicative gradient was positive among participants without children and
+within each adequately powered age band, although its magnitude varied and was
+largest at ages 30--44 (Table~\ref{tab:sociality-strata}). In formal moderation
 tests it did not differ by the presence of children ($p=0.56$). The
 communicative and social-media gradients were also not concentrated among the
 youngest participants; both were weaker among 18--29-year-olds than at older
@@ -698,8 +700,8 @@ $-138$ kg, $p=0.044$), indicating the pattern is not a young-adult phenomenon.
 	\end{flushleft}
 \end{table}
 
-\subsection{Random frame as primary sample}
-In the population-representative random frame ($N=1,645$), the fully adjusted
+\subsection{Random-frame subsample results}
+In the random-frame subsample ($N=1,645$), the fully adjusted
 gradient was $171$ kg CO\textsubscript{2}e per SD (95\% CI: $48$--$295$) and
 SEK 9,085 ($p<0.001$). Grouped decompositions held for e-commerce-intensive
 goods ($32$ kg; $p<0.001$), internet and telecommunications ($2.8$ kg;

@@ -2,7 +2,7 @@
 % Compile with pdflatex (Overleaf-compatible). Target venue: Environmental
 % Research Letters (letter format, ~4,000 words main text; survey instruments
 % and detailed robustness in SI.tex).
-\documentclass[11pt,a4paper]{article}
+\documentclass[12pt,a4paper]{article}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -21,7 +21,9 @@
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 
 \title{Beyond screen time: linking digital practices to spending and carbon footprints}
-\author{David Andersson \and Mikael Eriksson \and Matthias Lehner}
+\author{David Andersson$^{1}$\thanks{Corresponding author: \href{mailto:david.andersson@chalmers.se}{david.andersson@chalmers.se}}, Mikael Eriksson$^{1}$, Matthias Lehner$^{2}$\\[0.4em]
+\small $^{1}$Chalmers Next Labs, Gothenburg, Sweden\\
+\small $^{2}$The International Institute for Industrial Environmental Economics (IIIEE), Lund University, Lund, Sweden}
 \date{\today}
 
 \begin{document}
@@ -43,8 +45,9 @@ composite is associated with SEK 9,690 more observed annual spending (95\% CI:
 more per year (95\% CI: 150--297), or 4.8\%. The gradient is carried by
 communicative practices---calls and social media---whereas streaming and gaming
 show null or negative associations. This communicative pattern was identified
-exploratorily and confirmed out of sample in the population-representative
-random frame, where the overall gradient also remained positive. Transport emissions and both at-home and
+exploratorily and was also observed in the separately recruited random-frame
+subsample, where the overall gradient remained positive. Transport emissions
+and both at-home and
 out-of-home leisure are also higher among participants with more frequent
 digital practices. The results do not support the proposition that digitally
 connected lifestyles are less materially consumptive. Communicative digital
@@ -64,69 +67,45 @@ lower the effort needed to consume and allow more activities to fit into daily
 life. Digitalization may therefore reduce the impact of a particular behavior
 without reducing consumption across a person's lifestyle.
 
-Research on the environmental effects of information and communication
-technologies (ICT) distinguishes the direct footprint of devices and digital
-infrastructure from wider changes in production and consumption. Reviews find
-that these indirect and higher-order effects are difficult to delimit and can
-either offset or amplify direct effects \citep{horner2016,bieser2018,
-pohl2019}. At the macro level, efficiency and sectoral change may reduce energy
-requirements, while the production of ICT equipment, productivity-led growth,
-and rebound effects work in the opposite direction \citep{lange2020}. The net
-effect consequently depends on how technologies are adopted and how people use
-the time, money, and opportunities they create.
+Research on ICT distinguishes its direct footprint from wider changes in
+production and consumption. Reviews find that these indirect effects can
+offset or amplify direct savings, depending on how technology changes
+productivity, demand, and rebound consumption \citep{horner2016,bieser2018,
+pohl2019,lange2020}.
 
-Evidence from specific applications illustrates this ambiguity. The long-
-standing expectation that telecommunications substitute for physical travel
-has been qualified by evidence that communication and mobility can also
-complement one another \citep{mokhtarian2002,andreev2010,aguilera2012}. A
-systematic review of teleworking found that reduced commuting can save energy,
-but that wider-boundary studies generally find smaller gains once home energy
-use and non-work travel are considered \citep{hook2020}. Similarly, whether
-online shopping has lower emissions than store-based shopping depends on
-delivery organization, travel mode, trip chaining, basket size, and returns
-\citep{wiese2012,shahmohammadi2020}. These studies show why the footprint of an
-isolated digital service cannot establish whether people whose everyday lives
-are more extensively mediated by digital tools consume more or less overall.
+Evidence from telecommunications, telework, and online shopping shows that
+digital services can substitute for specific activities yet also complement
+mobility or shift impacts elsewhere in the system
+\citep{mokhtarian2002,andreev2010,aguilera2012,hook2020,wiese2012,
+shahmohammadi2020}. Service-level comparisons therefore cannot establish
+whether digitally mediated lives consume more or less overall.
 
-A lifestyle perspective instead treats digital tools as elements of bundled
-social practices---the routines of working, socializing, entertaining,
-travelling, and provisioning through which consumption actually occurs
-\citep{ropke2012}. On this view a digital practice is rarely used in isolation:
-calling, searching, or posting are embedded in, and help to coordinate,
-materially intensive activities such as meeting, travelling, eating out, and
-shopping. Frequent digital practice may therefore facilitate consumption, but
-may equally mark socially or professionally active people who undertake more
-such activities---a medium and a signature of a consumption-intensive lifestyle
-rather than its independent cause. This distinction matters for climate policy:
-service-level assessments can show that a digital tool makes a given activity
-more efficient, yet efficiency at the activity level places no ceiling on the
-number or scale of the activities a connected life affords
-\citep{lange2020,wiedmann2020}. Whether digitalization dematerializes a
-\emph{lifestyle} is therefore an empirical question that service-level studies
-cannot answer, and that requires observing consumption across the whole budget.
+A lifestyle perspective treats digital tools as embedded in bundles of work,
+socializing, mobility, and provisioning \citep{ropke2012}. Calls, searches, and
+posts may coordinate material activities, or mark people who are socially or
+professionally active; either way, they need not cause the consumption with
+which they are associated. Efficiency in one activity also places no ceiling
+on total consumption volume \citep{lange2020,wiedmann2020}. Whether
+digitalization dematerializes a lifestyle therefore requires observing
+consumption across the broader budget.
 
-Social-media advertising, inter-personal comparison, and self-presentation provide plausible
-pathways to additional consumption. Studies link social-media use to social
-comparison, conspicuous consumption, and impulse purchases
-\citep{vogel2014,verduyn2017,taylor2016,djafarova2021}, but largely examine
-self-reports or particular products rather than total observed consumption.
+Social-media advertising, comparison, and self-presentation are plausible
+consumption pathways, but prior studies largely examine self-reports or
+particular products rather than total observed consumption
+\citep{vogel2014,verduyn2017,taylor2016,djafarova2021}.
 
-Because carbon footprints rise with affluence, socioeconomic
-adjustment is essential \citep{ivanova2016,oswald2020,wiedmann2020}.
-Financial transactions also observe expenditure more broadly than
-application-specific studies, allowing digital engagement to be studied within
-an observed consumption system \citep{andersson2023}.
+Because carbon footprints rise with affluence, socioeconomic adjustment is
+essential \citep{ivanova2016,oswald2020,wiedmann2020}. Transaction data allow
+digital engagement to be examined against broad observed expenditure rather
+than a single product category \citep{andersson2023}.
 
-We use linked survey, bank-transaction, and register data from a selected sample
-of Swedish adults to ask whether frequent digital practices are associated with
-total observed spending and its consumption-based carbon footprint; whether
-any gradient is concentrated in transport, goods commonly purchased online, or
-digital services; and whether digitally engaged participants report less
-out-of-home activity.
-Our primary exposure summarizes 11 heterogeneous digital practices; it is not
-a measure of one latent trait or total time online. We examine whether more
-frequent digital practices coincide with lower observed expenditure and its
-associated footprint, rather than measuring physical consumption quantities.
+Using linked survey, bank-transaction, and register data from Swedish adults,
+we test whether frequent digital practices are associated with total spending
+and its consumption-based footprint, where the gradients occur, and whether
+digitally engaged participants report less out-of-home activity. The 11-item
+exposure is a formative composite of heterogeneous practices, not a measure of
+one latent trait or total time online; outcomes represent expenditure and its
+assigned emissions, not physical quantities consumed.
 
 \section{Data}
 
@@ -187,55 +166,26 @@ the corresponding transaction amounts using the same observation window and
 annualization rule.
 
 \subsection{Digital-practice composite}
-The baseline survey asks how frequently participants used five devices
-(computer, smartphone, television, game console, and tablet) and performed
-eight digital activities (streaming, phone or video calls, social media,
-information search, gaming, digital reading, e-commerce, and online selling)
-during the preceding three months. All items use a six-point response scale
-ranging from no use to several times per hour.
-
-The pre-registration specified an equally weighted index containing all 13
-items. After registration, we recognized that e-commerce and online selling
-measure the transaction channel itself and are therefore conceptually too proximal
 to observed consumption outcomes. We treat their inclusion as a
-design mistake rather than redefine the registered specification
-retrospectively. The substantively preferred index consequently excludes these two items and contains 11 items; the registered 13-item index is retained as a sensitivity analysis.
+The baseline battery records frequency of use for five devices and eight
+digital activities over three months (six ordered response categories). The
+registered 13-item index included all items; the preferred 11-item composite
+excludes e-commerce and online selling because they measure purchase channels
+proximal to the outcomes. Items are z-standardized in the frozen analysis
+sample, averaged over answered items, and the composite is standardized again;
+at least eight of 11 items are required. We treat it as a formative summary of
+heterogeneous practices, not equipment access, total screen time, or a single
+latent trait. Full wording and missing-item rules are in the SI.
 
-Each item is standardized using its mean and standard deviation in the frozen
-analysis sample. The ordered response codes 1--6 are treated numerically, which
-assumes equal spacing between frequency categories. The index is the unweighted
-mean of the answered standardized items and is itself re-standardized to mean
-zero and standard deviation one. With complete responses, the five device items
-contribute 5/11 of the raw index and the six activity items 6/11; when items are
-missing, their relative contribution varies with the items answered. Missing
-items are omitted from each respondent's mean, subject to the response gate.
-Following the pre-registered tolerance of up to three missing items, the revised
-index requires at least eight of 11 responses; the registered index requires at
-least ten of 13. The revised index has Cronbach's $\alpha=0.56$. We interpret it
-as a formative composite of heterogeneous digital practices rather than as a
-reflective scale whose items are expected to be interchangeable. The device
-items measure reported frequency of use, not equipment ownership or access.
-
-At endline, respondents were instructed to read their average daily mobile
-screen time for the previous week from iOS Screen Time or Android Digital
-Wellbeing and transcribe hours and minutes. Reports above 18 hours per day are
-treated as implausible. There are 2,200 valid reports, of which 2,082 can be
-linked to a valid revised index. We regress measured hours on the standardized
-index as specified in the original plan: the aim was to communicate composite
-results on a familiar hours-per-day scale, rather than to redefine the
-composite as screen time. However, the association was weak ($b=0.338$ hours
-per index SD, $R^2=0.018$), explaining less than 2\% of the variation in mobile
-screen time. We consequently report the main results per index SD; any per-hour
-conversion is secondary and is not a direct estimate for an additional measured
-screen-time hour. Missing screen-time reports do not exclude participants from
-analyses using the baseline index.
+A separate endline report of mobile-phone screen time was available for 2,200
+participants. Its association with the index was weak ($b=0.338$ hours per index
+SD, $R^2=0.018$); accordingly, the primary exposure remains the practice index,
+not an estimated screen-time equivalent.
 
 \subsection{Register variables}
-Controls include age, gender, three income measures, education, household size,
-an indicator for children living in the household, neighbourhood population
-density, and residence in Stockholm,
-Gothenburg, or Malm\"o. Exact age enters linearly; a natural-spline sensitivity
-check relaxes this assumption.
+Controls include age, gender, income measures, education, household composition,
+population density, and major-city residence. Exact age enters linearly; a
+natural-spline sensitivity analysis relaxes this assumption.
 
 \section{Empirical strategy}
 
@@ -324,11 +274,12 @@ CO\textsubscript{2}e per SD (95\% CI: $150$--$297$; $p<0.001$), equivalent
 to 4.8\% of mean annual emissions of 4,689 kg. The sequential adjustment
 models are reported in the Supplementary Information.
 
-In the population-representative random-frame subsample ($N=1,645$), the same
+In the random-frame subsample ($N=1,645$), the same
 fully adjusted gradient was $171$ kg CO\textsubscript{2}e per SD (95\% CI:
-$48$--$295$; $p=0.007$) and SEK 9,085 ($p<0.001$), confirming the association in
-the stream not subject to the green-area oversampling; the pooled sample is used
-thereafter for precision. For scale, the one-SD difference corresponds to about
+$48$--$295$; $p=0.007$) and SEK 9,085 ($p<0.001$), showing a positive association
+in the stream not subject to green-area oversampling. This selected subsample is
+not nationally representative; the pooled sample is used thereafter for
+precision. For scale, the one-SD difference corresponds to about
 SEK 14,400 higher annual disposable income after demographic adjustment, yet the
 emissions gradient remains after adjusting for income.
 
@@ -382,18 +333,19 @@ associated with emissions ($-85$ kg separately; $-159$ kg conditionally;
 95\% CI: $-233$ to $-85$), and gaming was weakly negative ($-65$ kg; not
 significant after multiplicity adjustment).
 
-This pattern was exploratory, so we tested it out of sample using the two
-disjoint recruitment streams: the green-area oversample to identify the
-contributing practices and the held-out random frame to confirm them. Only calls
-and social media reproduced significant positive gradients in the random frame
+This pattern was exploratory. We compared item-level estimates across the two
+disjoint recruitment streams; because the pooled results had already been
+examined, this is a cross-stream replication rather than an independent holdout
+test. Only calls and social media showed significant positive gradients in the random frame
 (calls $425$ kg per SD, $p<0.001$; social media $189$ kg, $p=0.001$), while
 device-ownership items did not. A communicative composite (calls and social
 media) was $399$ kg per SD in the random frame (95\% CI: $285$--$512$), and
 entered jointly with a solitary composite (streaming and gaming) the
 communicative gradient was $411$ kg ($p<0.001$) and the solitary gradient
-$-171$ kg ($p=0.011$). The sociality signature is thus exploratory in origin but
-confirmed in held-out, population-representative data (Supplementary
-Information).
+$-171$ kg ($p=0.011$). The sociality signature is exploratory in origin and
+consistent across the two recruitment streams (Supplementary Information); the
+random-frame subsample is not nationally representative after participation
+and linkage selection.
 
 Social-media frequency was positively associated with restaurant (SEK 1,295;
 5.7\%), transport (SEK 1,134; 5.6\%), and e-commerce-intensive spending
@@ -551,21 +503,14 @@ life. Digital tools may therefore facilitate consumption while also serving as
 markers of the activities, resources, and relationships through which
 consumption occurs. The cross-sectional data cannot separate these roles.
 
-The main contribution is the absence of the predicted negative lifestyle-level
-pattern, not a predominance of statistically null results: several of the main
-associations were positive. The registered expectations of lower transport and
-out-of-home/social consumption were not supported, whereas the screen-time,
-intensity, and placebo estimates were inconclusive rather than evidence of
-zero effects. Participants with more frequent digital practices did not report
-less out-of-home or social activity, and their transport emissions were higher,
-not lower. This is consistent with
-research showing that telecommunications can complement physical mobility and
-that estimated energy savings from telework become smaller when home energy and
-additional travel are included \citep{mokhtarian2002,hook2020}. Individual
-applications may still replace particular journeys or purchases. Our result is
-that more frequent digital practices did not coincide with a lower-footprint
-lifestyle in this sample; we did not observe whether particular activities
-replaced nondigital alternatives.
+The registered expectations of lower transport and out-of-home/social
+consumption were not supported: participants with more frequent digital
+practices reported no less out-of-home activity, and their transport emissions
+were higher. This accords with evidence that telecommunications can complement
+mobility and that telework savings shrink under wider system boundaries
+\citep{mokhtarian2002,hook2020}. Digital services may still replace particular
+journeys; this study cannot identify those substitutions. It shows that more
+frequent digital practices did not coincide with a lower-footprint lifestyle.
 
 The contrasts between individual practices caution against treating
 digitalization as one uniform exposure. Calls and social media predicted higher
@@ -590,25 +535,16 @@ mechanisms, and the sociality pattern itself was identified after seeing the
 data. It should be treated as an exploratory hypothesis rather than evidence
 that particular platforms increase or reduce consumption.
 
-The study extends environmental assessments that compare a digital service with
-a specific non-digital alternative. Such comparisons are indispensable, but
-their boundaries can miss activities that are added, displaced, or reorganized
-elsewhere in everyday life \citep{horner2016,bieser2018,pohl2019}. The
-distinction parallels the broader efficiency--sufficiency debate: digital
-services can make individual activities more efficient, but whether emissions
-fall depends on total consumption volumes, which efficiency alone does not
-constrain \citep{lange2020,wiedmann2020}. The concentration of the gradient in
-communicative rather than solitary practices fits this reading: practices that
-connect people to other people are nodes in materially intensive social
-activities---coordinating meals, travel, and events---whereas solitary screen
-use substitutes for them more readily. Digitalization thus appears to
-redistribute, and often expand, rather than dissolve, the material basis of
-everyday life. Linking surveyed practices to transaction-derived footprints
-instead shows the broader
-consumption context in which digital technologies are used. The approach cannot
-identify the footprint caused by a particular technology, but it can test the
-more general expectation that more frequent digital practices coincide with
-lower material consumption. Here, they did not.
+Service-level comparisons are indispensable, but their boundaries can miss
+activities added, displaced, or reorganized elsewhere in everyday life
+\citep{horner2016,bieser2018,pohl2019}. Our whole-budget analysis addresses
+whether frequent digital practices coincide with a lower-footprint lifestyle;
+it does not estimate the footprint caused by a particular technology. The
+pattern also speaks to the efficiency--sufficiency debate: improving one
+activity's efficiency cannot guarantee lower total consumption if time or cost
+savings expand activity elsewhere \citep{lange2020,wiedmann2020}. The
+communicative-versus-solitary contrast is consistent with this interpretation,
+but remains exploratory.
 
 Several limitations qualify both the size and interpretation of the gradient.
 Unmeasured differences in employment, social activity, preferences, or life
@@ -631,6 +567,8 @@ random-frame analyses in the Supplementary Information. Spending and emissions
 gradients remained positive in both streams and after weighting the random
 frame for observed selection.
 
+\section{Conclusion}
+
 The policy implication is not that digital services should be discouraged, but
 that their climate benefits should not be assumed from technical substitution
 alone. A useful climate assessment should therefore distinguish whether a
@@ -646,10 +584,7 @@ effects and to pair efficiency improvements with attention to total
 consumption volume.
 
 For research, the next step is longitudinal evidence that can distinguish digital tools as causes,
-mediators, and markers of consumption-intensive lifestyles. For climate
-strategy, the present results suggest that digitalization requires the same
-attention to overall consumption volume as other forms of efficiency and
-convenience.
+mediators, and markers of consumption-intensive lifestyles.
 
 \section*{Preregistration}
 The analysis plan was registered on 3 September 2026, before the research team
@@ -661,6 +596,19 @@ sensitivity analysis. Spending, measured screen time, account coverage, and
 item-level diagnostics are exploratory. Prior data access, deviations, and the
 status and specification of each analysis are detailed in the Supplementary
 Information.
+
+\section*{Data availability}
+The linked individual-level survey, bank-transaction, and register data are
+not publicly available because they contain sensitive personal data and are
+subject to consent, data-protection, and Trusted Research Environment access
+restrictions. Disclosure-controlled aggregate results and analysis code are
+available at \url{https://github.com/david4362/Digital-lifestyles}. Requests
+for controlled data access should be directed to the project data controller
+and are subject to the required approvals.
+
+\section*{Acknowledgements}
+This work was supported by the Swedish Research Council for Sustainable
+Development (Formas), project 2024-00969.
 
 \bibliographystyle{plainnat}
 \bibliography{references}
