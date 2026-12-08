@@ -83,7 +83,7 @@ main and no-calls index), `decomp_table.csv` / `sek_table.csv`
 `account_coverage.csv` + `account_groups_desc.csv` (does bank-account
 coverage explain the gradient), `e4_diagnostics.csv` +
 `e4_item_correlations.csv` (E4 credibility; no iOS/Android platform variable
-exists in the data — see the script headers of `65_e4_diagnostics.R`),
+exists in the data — see `notes/e4_platform_split_2026-10-05.md`),
 `item_level.csv` (item-level gradients; the forest figure takes its labels
 and estimates directly from these rows),
 `item_scaling_check.csv` (asserts that the item-level predictors have SD 1),
@@ -128,6 +128,6 @@ among participants with at least 18 valid months).
 ## Reproducing
 
 `Rscript RUN_TRE.R` from `R/` in the TRE regenerates this whole
-directory into `output/<date>/` next to the cache (scripts 20–70, sourced in
+directory into `output/<date>/` next to the cache (scripts 20–80, sourced in
 order; the run copies this README and the data dictionary in and writes
 `run_info.csv`).

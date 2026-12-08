@@ -4,25 +4,12 @@ library(lmtest)
 library(ggplot2)
 library(patchwork)
 
-# Heterogeneity on the fixed M5 complete-case sample (same principle as the
-# stepwise ladder in 42). Age bands need raw age (analysis_data$age is
-# centered); demographics_unique is the one-row-per-aid table from 20 — the
-# raw demographics table has duplicate rows for some aids, which would
-# double-count those people here.
+# Estimate subgroup slopes by age group, gender, and city status from M5 interaction models using the delta method.
 bands = demographics_unique[, .(aid, band = cut(age, c(18, 30, 45, 65, Inf),
   labels = c("18-29", "30-44", "45-64", "65+"), right = FALSE))]
 d = analysis_data[bands, on = "aid", nomatch = 0]
-# gender arrives as a character vector (fcase in 10); make the factor
-# explicit so levels() works and the reference level (Kvinna, alphabetical
-# first) is visible here rather than implicit in lm.
 d[, gender := factor(gender)]
 
-# Level-specific slopes from one interaction model per variable (M5 +
-# index x group). The index coefficient is the slope in the reference level
-# (the first level: 18-29, Kvinna, outside major cities); every other
-# level's slope is the index coefficient plus its interaction coefficient,
-# and the SE combines the two coefficients' variances and their covariance
-# (delta method). The interaction tests behind these margins are in 58.
 level_rows = function(m, v, lv) {
   V = vcovHC(m, type = "HC3")
   cf = coef(m)
@@ -31,10 +18,6 @@ level_rows = function(m, v, lv) {
       est = cf[["index"]]
       se = sqrt(V["index", "index"])
     } else {
-      # R orders the two variables in the interaction coefficient's name
-      # by their first appearance in the formula (genderMan:index here,
-      # index:major_cityTRUE), so take whichever of the two names the
-      # model used.
       nm = intersect(names(cf), c(paste0(v, l, ":index"), paste0("index:", v, l)))[1]
       est = cf[["index"]] + cf[[nm]]
       se = sqrt(V["index", "index"] + V[nm, nm] + 2 * V["index", nm])
@@ -45,13 +28,14 @@ level_rows = function(m, v, lv) {
   }))
 }
 
+m_band = lm(update(as.formula(lm_formula), ". ~ . + index:band"), d)
+m_gender = lm(update(as.formula(lm_formula), ". ~ . + index:gender"), d)
+m_city = lm(update(as.formula(lm_formula), ". ~ . + index:major_city"), d)
+
 margins = rbind(
-  level_rows(lm(update(as.formula(lm_formula), ". ~ . + index:band"), d),
-    "band", levels(d$band)),
-  level_rows(lm(update(as.formula(lm_formula), ". ~ . + index:gender"), d),
-    "gender", levels(d$gender)),
-  level_rows(lm(update(as.formula(lm_formula), ". ~ . + index:major_city"), d),
-    "major_city", c("FALSE", "TRUE")))
+  level_rows(m_band, "band", levels(d$band)),
+  level_rows(m_gender, "gender", levels(d$gender)),
+  level_rows(m_city, "major_city", c("FALSE", "TRUE")))
 margins[, `:=`(lo = est - 1.96 * se, hi = est + 1.96 * se)]
 fwrite(margins, file.path(out_dir, "het_margins.csv"))
 
@@ -69,3 +53,70 @@ het_panels = lapply(c("band", "gender", "major_city"), function(v) {
 })
 ggsave(file.path(out_dir, "het_plot.png"), wrap_plots(het_panels, nrow = 1),
   width = 10, height = 4.17, dpi = 120)
+
+# Test interaction terms between the digital index and gender, major-city residence, and income quintile.
+interaction_rows = function(form, data, spec) {
+  m = lm(as.formula(form), data = data)
+  ct = coeftest(m, vcov. = vcovHC(m, type = "HC3"))
+  i = grep(":", rownames(ct))
+  data.table(specification = spec, term = rownames(ct)[i], n = nobs(m),
+    estimate = ct[i, "Estimate"], se = ct[i, "Std. Error"], p = ct[i, "Pr(>|t|)"],
+    per_sd = ct[i, "Estimate"], per_hour = ct[i, "Estimate"] / h_per_sd)
+}
+
+ecom_annual = annualise(monthly_co2e, "co2e")[category %in% ecom_co2e, .(ecom = sum(y)), by = aid]
+ecom_data = ecom_annual[analysis_data, on = "aid", nomatch = 0]
+
+het_interactions = rbind(
+  interaction_rows(paste0(lm_formula, " + index:gender"), analysis_data,
+    "co2e, M5 + index x gender"),
+  interaction_rows(paste0(lm_formula, " + index:major_city"), analysis_data,
+    "co2e, M5 + index x major city"),
+  interaction_rows(sub("co2e", "ecom", paste0(lm_formula, " + index:income_q")), ecom_data,
+    "ecom co2e, M5 + index x income quintile"))
+fwrite(het_interactions, file.path(out_dir, "het_interactions.csv"))
+
+# Test the joint significance of the interaction terms between the digital index and the four age groups.
+d_band = d[!is.na(band)]
+d_band[, band := factor(band, levels = c("18-29", "30-44", "45-64", "65+"))]
+m_age_joint = lm(update(as.formula(lm_formula), . ~ . + index:band), data = d_band)
+ct_band = coeftest(m_age_joint, vcov. = vcovHC(m_age_joint, type = "HC3"))
+V_band = vcovHC(m_age_joint, type = "HC3")
+b_band = coef(m_age_joint)
+interact = grep(":", names(b_band), value = TRUE)
+interact = interact[grepl("band", interact)]
+q = length(interact)
+W = as.numeric(t(b_band[interact]) %*% solve(V_band[interact, interact, drop = FALSE]) %*% b_band[interact])
+Fstat = W / q
+df2 = df.residual(m_age_joint)
+
+term_names = c("index", interact)
+term_rows = data.table(
+  term = c("index (reference: 18-29)", interact),
+  n = nobs(m_age_joint),
+  estimate = ct_band[term_names, "Estimate"],
+  se = ct_band[term_names, "Std. Error"],
+  statistic = "t",
+  stat = ct_band[term_names, "t value"],
+  df1 = NA_integer_,
+  df2 = df2,
+  p = ct_band[term_names, "Pr(>|t|)"]
+)
+joint = data.table(
+  term = "joint index x age band",
+  n = nobs(m_age_joint),
+  estimate = Fstat,
+  se = NA_real_,
+  statistic = "F",
+  stat = Fstat,
+  df1 = q,
+  df2 = df2,
+  p = pf(Fstat, q, df2, lower.tail = FALSE)
+)
+age_band_interaction = rbind(term_rows, joint)
+age_band_interaction[, `:=`(
+  lo = fifelse(statistic == "t", estimate - 1.96 * se, NA_real_),
+  hi = fifelse(statistic == "t", estimate + 1.96 * se, NA_real_),
+  n_outside_bands = nrow(analysis_data) - nrow(d_band)
+)]
+fwrite(age_band_interaction, file.path(out_dir, "age_band_interaction.csv"))

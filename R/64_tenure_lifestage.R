@@ -2,16 +2,48 @@ library(data.table)
 library(sandwich)
 library(lmtest)
 
-# Housing-tenure / life-stage confound. The digitally intensive may be
-# disproportionately students, singles, apartment-dwellers, and carless —
-# each with its own consumption footprint — so part of the headline
-# gradient could be life-stage rather than lifestyle. Register fields from
-# the LISA row cached in 10 ( FoDelt/HSDelt = university enrollment,
-# StudDelt = other study participation, BostBidrFam = housing allowance,
-# FamTypF/Civil = family type/marital status); dwelling type and car
-# count from the users profile. hometype/FamTypF/Civil levels are never
-# assumed (real codes unknown) — shares by observed level, factor
-# controls — so the only coded assumptions are the three binaries below.
+# Estimate the M5 rent slope among participants who pay positive rent in every interior valid month, excluding the first and last month.
+km = keep[order(aid, month)][, .(aid, month, i = seq_len(.N), m = .N), by = aid]
+interior = km[i > 1 & i < m]
+n_interior = interior[, .(n_interior = uniqueN(month)), by = aid]
+
+rent_months = monthly_kr[category == "rent_kr" & kr > 0][
+  interior, on = .(aid, month), nomatch = 0][, .(n_rent = uniqueN(month)), by = aid]
+
+obs = rent_months[n_interior, on = "aid"]
+obs[is.na(n_rent), n_rent := 0]
+obs = obs[analysis_data, on = "aid", nomatch = 0]
+obs[, share_rent := n_rent / n_interior]
+obs[, stable := n_rent == n_interior]
+
+mr = monthly_kr[category == "rent_kr" & kr > 0][keep, on = .(aid, month), nomatch = 0][
+  obs[stable == TRUE, .(aid)], on = "aid", nomatch = 0]
+cv = mr[, .(cv_rent = sd(kr) / mean(kr)), by = aid]
+
+rent_diag = data.table(
+  n = nrow(obs),
+  n_stable = obs[, sum(stable)],
+  share_stable = obs[, mean(stable)],
+  median_share_interior_months = obs[, median(share_rent)],
+  median_cv_monthly_rent = median(cv$cv_rent))
+fwrite(rent_diag, file.path(out_dir, "rent_stability_diag.csv"))
+
+kr_annual = annualise(monthly_kr[category %notin% excluded_kr], "kr")
+rent = kr_annual[category == "rent_kr", .(aid, rent = y)]
+d_rent = rent[obs[stable == TRUE], on = "aid"]
+
+m_rent = lm(as.formula(sub("^co2e", "rent", lm_formula)), data = d_rent)
+ct_rent = coeftest(m_rent, vcov. = vcovHC(m_rent, type = "HC3"))["index", ]
+
+rent_stable = data.table(
+  outcome = "Rent among stable renters (SEK/yr)",
+  n = nobs(m_rent), mean = mean(d_rent$rent),
+  per_sd = ct_rent[["Estimate"]], se = ct_rent[["Std. Error"]], p = ct_rent[["Pr(>|t|)"]],
+  per_hour = ct_rent[["Estimate"]] / h_per_sd)
+rent_stable[, `:=`(lo = per_sd - 1.96 * se, hi = per_sd + 1.96 * se)]
+fwrite(rent_stable, file.path(out_dir, "rent_stable.csv"))
+
+# Test whether student status, housing allowance, family type, housing type, and car ownership account for the M5 emissions slopes.
 tenure_data = analysis_data[
   users_latest[, .(`aid`, hometype = `profile.hometype`, ncars = `profile.ncars`)],
   on = "aid", nomatch = 0][
@@ -20,19 +52,13 @@ tenure_data = analysis_data[
 
 tenure_data[, student := as.integer(
   rowSums(cbind(FoDelt == 1, HSDelt == 1, StudDelt > 0), na.rm = TRUE) > 0)]
-# Housing allowance is only recorded when paid: NA means no benefit.
 tenure_data[, bostbidr := as.integer(!is.na(BostBidrFam) & BostBidrFam > 0)]
 tenure_data[, carless := as.integer(ncars == 0)]
 tenure_data[, FamTypF := factor(FamTypF)]
 tenure_data[, hometype := factor(hometype)]
 
-# Complete cases on the tenure fields up front, so the M5 vs M5+tenure
-# comparison below reflects the added controls and not a changing sample.
 tenure_data = tenure_data[complete.cases(tenure_data[, .(hometype, ncars, FoDelt, HSDelt, FamTypF)])]
 
-# Descriptives by digital quintile: who are the digitally intensive?
-# Long format (quintile, variable, level, value) so unlisted factor
-# levels need no hard-coding.
 tenure_data[, dig_q := cut(index, quantile(index, probs = seq(0, 1, 0.2), na.rm = TRUE),
   labels = paste0("D", 1:5), include.lowest = TRUE)]
 
@@ -52,12 +78,10 @@ tenure_desc = rbindlist(lapply(paste0("D", 1:5), function(q) {
 setcolorder(tenure_desc, c("quintile", "variable", "level", "value"))
 fwrite(tenure_desc, file.path(out_dir, "tenure_desc.csv"))
 
-# Sensitivity: headline outcomes with tenure/life-stage controls added.
 cat_annual = annualise(monthly_co2e, "co2e")
 outcomes = list(total = NULL, transport = transport_co2e, ecom = ecom_co2e,
   restaurant = "restaurant_co2e")
 
-# form0 (the M5 y-formula) and fit_row come from 40, group_annual from 20
 form_plus = update(form0, . ~ . + student + FamTypF + hometype + ncars + bostbidr)
 
 tenure_sens = rbindlist(lapply(names(outcomes), function(outcome) {
@@ -75,11 +99,6 @@ tenure_sens = rbindlist(lapply(names(outcomes), function(outcome) {
 tenure_sens[, `:=`(lo = per_sd - 1.96 * se, hi = per_sd + 1.96 * se)]
 fwrite(tenure_sens, file.path(out_dir, "tenure_sensitivity.csv"))
 
-# Stratification (the falsification): the gradient within students vs
-# non-students, housing-allowance recipients vs not (the register renter
-# proxy), carless vs car owners. Survival within non-student villa-owner
-# strata kills the life-stage alternative; collapse there reframes the
-# headline.
 strata = list(student = c("non-student", "student"),
   bostbidr = c("no housing allowance", "housing allowance"),
   carless = c("car owners", "carless"))

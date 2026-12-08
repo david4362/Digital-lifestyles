@@ -1,16 +1,12 @@
-# Publication figures built from disclosure-cleared TRE exports.
-# Standalone use from the repository root:
-#   Rscript R/76_publication_figures.R [output/YYYY-MM-DD]
-
+# Build the publication PDF figures from the exported CSV tables.
 args = commandArgs(trailingOnly = TRUE)
 if (!exists("out_dir")) {
-  out_dir = if (length(args)) args[[1]] else file.path("output", "2026-10-22")
+  runs = sort(list.dirs("output", recursive = FALSE))
+  out_dir = if (length(args)) args[[1]] else runs[length(runs)]
 }
 
 read_export = function(name) {
-  path = file.path(out_dir, name)
-  if (!file.exists(path)) stop("Missing export: ", path)
-  read.csv(path, check.names = FALSE, stringsAsFactors = FALSE)
+  read.csv(file.path(out_dir, name), check.names = FALSE, stringsAsFactors = FALSE)
 }
 
 teal = "#007C91"

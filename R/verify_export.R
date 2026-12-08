@@ -1,22 +1,9 @@
-# verify_export.R — invariant checks on the copied export (the newest dated
-# folder under output/ in the repo root). Run from R/ after copying the
-# export out of the TRE:
-#   Rscript verify_export.R
-# It checks the newest output/<date>/ automatically (ISO dates sort). In
-# the TRE itself the export sits at output/<date>/ next to the cache (the
-# out_dir defined in 20_filter_participants.R) — point out_dir there instead.
-#
-# Each check restates one invariant that the pipeline guarantees structurally,
-# so a violation means the copy-out or the run is broken, not just "unexpected":
-# what landed in the repo must be what the pipeline wrote and must be
-# internally consistent across files.
-
+# Check structural consistency across the exported CSV tables in the latest output folder.
 library(data.table)
-# modellab (the M0-M5 step names) comes from the label script
 source("05_labels.R")
 
 runs = sort(list.dirs(file.path("..", "output"), recursive = FALSE))
-out_dir = runs[length(runs)]  # newest dated folder (ISO dates sort)
+out_dir = runs[length(runs)]
 
 step = fread(file.path(out_dir, "stepwise_table.csv"))
 step_sample = fread(file.path(out_dir, "stepwise_sample.csv"))
@@ -45,77 +32,48 @@ main_m5 = step[model == "M5_city" & index_variant == main_label]
 nocalls_m5 = step[model == "M5_city" & index_variant == nocalls_label]
 h_per_sd = cal$hours_per_index_sd
 
-# 1. The M0-M5 ladder is estimated on one frozen sample: N identical across
-#    all 12 rows and equal to the frozen M5 complete-case sample.
 ok_ladder_n = uniqueN(step$n) == 1L && step$n[1] == step_sample$n_rows
-
-# 2. The frozen M5 sample matches the m5_complete_case stage of sample_flow.
 ok_flow_m5 = step_sample$n_rows == flow[stage == "m5_complete_case", n]
 
-# 3. The decomposition's total row is the headline M5 (per_sd and per_hour).
 total_row = decomp[cat == "total"]
 ok_decomp = abs(total_row$per_sd - main_m5$per_sd) < 1e-6 &&
   abs(total_row$per_hour - main_m5$per_hour) < 1e-6
 
-# 4. The export's own calibration internal checks are all TRUE.
 ok_calibration_checks = cal$check_hours_per_sd && cal$check_m5_per_sd &&
   cal$check_per_hour
-
-# 5. calibration_check's m5_per_index_sd is the ladder M5 per_sd.
 ok_cal_m5 = abs(cal$m5_per_index_sd - main_m5$per_sd) < 1e-6
-
-# 6. Every per_hour in the ladder is per_sd / h_per_sd (per-hour is derived,
-#    per-SD is the headline scale).
 ok_per_hour_identity = all(abs(step$per_hour - step$per_sd / h_per_sd) < 1e-6)
 
-# 7. The main and no-calls rows of index_variants equal the corresponding
-#    M5 rows of the ladder (same model, same sample, must be the same number).
 ok_variants = abs(variants[variant == main_label, per_sd] - main_m5$per_sd) < 1e-6 &&
   abs(variants[variant == nocalls_label, per_sd] - nocalls_m5$per_sd) < 1e-6
 
-# 8. account_coverage's reference row is the headline M5, pct_change 0.
 ref_row = coverage[analysis == "Reference"]
 ok_coverage_ref = abs(ref_row$per_sd - main_m5$per_sd) < 1e-6 &&
   ref_row$pct_change_vs_reference == 0
 
-# 9. pct_change_vs_reference recomputes as (per_sd - reference) / reference
-#     * 100 on every total-CO2e row. The two income-ratio rows are their own
-#     reference (see their spec column) and are 0 by design.
 tot_rows = coverage[outcome == "total CO2e"]
 ratio_rows = coverage[spec == "M5, income > 0 (reference for ratio outcomes)"]
 ok_coverage_pct = all(abs(tot_rows$pct_change_vs_reference -
     (tot_rows$per_sd - main_m5$per_sd) / main_m5$per_sd * 100) < 1e-6) &&
   all(ratio_rows$pct_change_vs_reference == 0)
 
-# 10. The register-outcome rows of coverage_check obey the same per-hour identity.
 ok_register_identity = all(abs(register$per_hour - register$per_sd / h_per_sd) < 1e-6)
 
-# 11. The anchor feeding the pipeline is the bivariate one: it is the only row
-#     marked used_in_pipeline, and its b equals h_per_sd and the anchor slope
-#     recorded in e4_diagnostics.
 used = anchor[used_in_pipeline == TRUE, model]
 ok_anchor = length(used) == 1L && used == "bivariate" &&
   abs(anchor[model == "bivariate", b_index] - h_per_sd) < 1e-10 &&
   abs(e4diag[check == "E4 vs main index: anchor slope b (hours per index SD)", value] -
       h_per_sd) < 1e-10
 
-# 12. The E4-vs-total M5 slope is identical in e4_rq1_robustness and e4_diagnostics.
 ok_e4_m5 = abs(e4rq1[model == "E4_M5_city", per_hour] -
   e4diag[check == "E4 vs total CO2e, M5 slope (kg per measured hour)", value]) < 1e-10
 
-# 13. run_info records the index spec: main index without q11b_7/q11b_8
-#     (e-commerce/online selling), no-calls additionally without q11b_2.
 ok_run_info = !grepl("q11b_7", run_info$index_items) && !grepl("q11b_8", run_info$index_items) &&
   grepl("q11_1", run_info$index_items) && !grepl("q11b_2", run_info$index_nocalls_items)
 
-# 14. volume_margins' M5 CO2e row is the headline M5: 68 decomposes exactly
-#     the published gradient.
 ok_volume_headline = abs(volmarg[outcome == "co2e" & spec == "M5", per_sd] -
   main_m5$per_sd) < 1e-6
 
-# 15. The accounting split recomputes in the export: volume + composition +
-#     covariance residual = headline, and the volume share is the volume
-#     component over the headline.
 ok_volume_accounting = abs(
     volcomp[component == "volume_component", estimate] +
     volcomp[component == "composition_component", estimate] +
@@ -126,16 +84,10 @@ ok_volume_accounting = abs(
     100 * volcomp[component == "volume_component", estimate] /
       volcomp[component == "headline_gradient", estimate]) < 1e-6
 
-# 16. Item-level and weighting analyses consume z-standardized item columns.
 ok_item_scaling = nrow(item_scaling) == 13L &&
   all(abs(item_scaling$mean) < 1e-10) &&
   all(abs(item_scaling$sd - 1) < 1e-10)
 
-# 17-20. Calls diagnostics: age specifications share one
-#     sample and export all three functional forms; the separate/joint item
-#     comparison shares one sample; the calls M0-M5 ladder shares one sample;
-#     the category output has both specifications and an exactly additive
-#     leaf decomposition.
 ok_calls_age = setequal(calls_age$specification, c(
   "M5 linear age", "M5 age bands", "M5 natural spline age (4 df)")) &&
   uniqueN(calls_age$n) == 1L

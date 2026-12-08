@@ -3,16 +3,7 @@ library(sandwich)
 library(lmtest)
 library(ggplot2)
 
-# Mechanism analysis (pre-registered result 3): whether lower out-of-home
-# leisure frequency among the digitally intensive accounts for part of the
-# transport gradient. E1 = the endline frequency battery "Hur ofta har du
-# under de senaste 12 manderna gjort foljande?" (1 = "Ingen gang" ...
-# 7 = "Flera ganger i veckan"). Item codes follow the questionnaire grid;
-# the first four are validated by 55's use (F88_2 = worked from home,
-# F88_3 = overtime, F88_10 = "kopt nagon gang", F88_19 = delayed payment).
-# mech_diag.csv flags any miscoding before the models lean on the rest.
-
-# Latest endline response per aid (endline_latest from 30).
+# Test whether out-of-home and at-home leisure frequencies from the endline E1 survey mediate the transport and total emissions slopes.
 e1_all = analysis_data[endline_latest[, .(
   aid,
   work_home = F88_2, overtime = F88_3, unaffordable = F88_10, bnpl = F88_19,
@@ -26,9 +17,6 @@ ooh_items = c("library", "sports_event", "culture_event", "dinner_guests",
   "dancing", "exercised", "nature")
 home_items = c("audiobook", "music", "book", "film", "tv_series")
 
-# Frequency diagnostic: item means/SDs and share at the scale top, plus the
-# share at 8-9 (the "Vet ej"/"Vagar" codes above the 7-point scale, if the
-# real questionnaire recorded them) — the check for grid-order miscoding.
 mech_diag = rbindlist(lapply(c(ooh_items, home_items), function(it) {
   x = e1_all[[it]]
   data.table(item = it, n_endline = sum(!is.na(x)),
@@ -37,15 +25,9 @@ mech_diag = rbindlist(lapply(c(ooh_items, home_items), function(it) {
 }))
 fwrite(mech_diag, file.path(out_dir, "mech_diag.csv"))
 
-# Composites: unweighted mean of the answered items. All E1 items share the
-# 1-7 scale, so the raw mean needs no standardization; like the index,
-# partial missingness is tolerated (all-missing rows become NaN and drop).
 e1_all[, ooh_leisure := rowMeans(.SD, na.rm = TRUE), .SDcols = ooh_items]
 e1_all[, home_leisure := rowMeans(.SD, na.rm = TRUE), .SDcols = home_items]
 
-# Index vs each item and both composites, M5 covariates. Outcomes are on the
-# 1-7 scale (points per index SD), so no per_hour column — derived per-hour
-# values are reserved for CO2e outcomes.
 e1_leisure_index = rbindlist(lapply(c(ooh_items, home_items,
     "ooh_leisure", "home_leisure"), function(outcome) {
   m = lm(as.formula(sub("^co2e", outcome, lm_formula)), data = e1_all)
@@ -57,14 +39,8 @@ e1_leisure_index = rbindlist(lapply(c(ooh_items, home_items,
 }))
 fwrite(e1_leisure_index, file.path(out_dir, "e1_leisure_index.csv"))
 
-# Mediation table: transport and total CO2e gradients without / with the
-# leisure composites, identical participants per outcome (both composites
-# non-missing, dropped up front, as in 55). The mediator coefficients are
-# exported alongside; pct_gradient_shared restates the index-coefficient
-# change as each outcome's M5 gradient share accounted for by the composites.
 fit_spec = function(m, outcome, specification) {
   ct = coeftest(m, vcov. = vcovHC(m, type = "HC3"))
-  # NA row for mediator cells not in this specification
   not_in_model = c(Estimate = NA_real_, `Std. Error` = NA_real_, `Pr(>|t|)` = NA_real_)
   ooh = if ("ooh_leisure" %in% rownames(ct)) ct["ooh_leisure", ] else not_in_model
   home = if ("home_leisure" %in% rownames(ct)) ct["home_leisure", ] else not_in_model
@@ -87,16 +63,12 @@ mech_fit = function(outcome, formula_m5, d) {
 
 mech_data = e1_all[!is.na(ooh_leisure) & !is.na(home_leisure)]
 
-# Transport CO2e: the pre-registered mechanism outcome. Canonical recipe
-# from 20 (group_annual over the annualised table), transport categories
-# from 20.
 transport_annual = group_annual(annualise(monthly_co2e, "co2e"), transport_co2e)
 setnames(transport_annual, "y", "transport_co2e")
 d_tr = mech_data[transport_annual[, .(aid, transport_co2e)], on = "aid", nomatch = 0]
 mech_tr = mech_fit("transport_co2e",
   as.formula(sub("^co2e", "transport_co2e", lm_formula)), d_tr)
 
-# Total CO2e (the headline gradient).
 mech_tot = mech_fit("co2e", as.formula(lm_formula), mech_data[!is.na(co2e)])
 
 e1_leisure_mechanism = rbind(mech_tr, mech_tot)
@@ -106,8 +78,6 @@ e1_leisure_mechanism[ref, pct_gradient_shared :=
   (ref_per_sd - per_sd) / ref_per_sd * 100, on = "outcome"]
 fwrite(e1_leisure_mechanism, file.path(out_dir, "e1_leisure_mechanism.csv"))
 
-# Figure: index slope on each leisure item / composite (out-of-home blue,
-# at-home grey), sorted by estimate. The CI is a plain horizontal segment.
 fig = e1_leisure_index[order(per_sd)]
 col = ifelse(fig$outcome %in% c(ooh_items, "ooh_leisure"), "steelblue", "grey60")
 ggsave(file.path(out_dir, "mech_forest.png"),

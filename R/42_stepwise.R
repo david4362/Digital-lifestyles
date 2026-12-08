@@ -5,16 +5,7 @@ library(ggplot2)
 
 source("05_labels.R")
 
-# All specifications use the fixed M5 complete-case sample created in 40.
-# This prevents the coefficient ladder from changing its participants as
-# controls are added. The exposure is the standardized pre-registered index
-# (per index SD is the headline scale); the per-hour column is derived via
-# the anchor slope h_per_sd from 40 and reported as a secondary scale.
-#
-# Two ladders: the main index (pre-registered construction minus e-commerce
-# and online selling, 11 items) and the variant that also drops calls
-# (q11b_2, 10 items). Both indices are built in 40
-# on the same sample with the same construction.
+# Estimate the total emissions slope across models M0 to M5 for the main 11-item index and the 10-item index without calls.
 stepwise_n = data.table(
   sample = "M0-M5 common complete-case sample",
   n_rows = nrow(analysis_data),
@@ -50,14 +41,6 @@ setcolorder(stepwise, c("index_variant", "model", "n", "r2", "per_sd", "se", "p"
   "lo_sd", "hi_sd", "per_hour", "se_hour", "lo_hour", "hi_hour"))
 fwrite(stepwise, file.path(out_dir, "stepwise_table.csv"))
 
-# Forest-plot recipe: one row per entry with a point estimate and its 95% CI
-# against a dashed zero line, entry labels bottom-to-top on the y axis.
-# First use is this script's ladder figure; downstream consumers (sourced
-# after 42 by the runners): 43_decomposition, 44_presentation_figures,
-# 46_heterogeneity, 47_sek, 48_equivalence, 50_ecommerce, 54_item_analyses,
-# 66_account_coverage, 67_mechanism, 68_volume_composition. d carries the
-# display columns (est, lo, hi, label); point_col/ci_col take a scalar or
-# one color per row; extra layers (reference lines, captions) attach with +.
 forest_plot = function(d, xlab, title, point_col = "steelblue", ci_col = "grey40",
     ci_lwd = 0.7, point_size = 2.2, base_size = 11, zero_linetype = "dashed") {
   d = copy(d)
@@ -71,7 +54,6 @@ forest_plot = function(d, xlab, title, point_col = "steelblue", ci_col = "grey40
     theme_minimal(base_size = base_size)
 }
 
-# Coefficient ladder (main index only; the no-calls variant is in the table)
 s = stepwise[index_variant == variantlab[["main"]]]
 ggsave(file.path(out_dir, "stepwise_coef.png"),
   forest_plot(s[, .(label = unname(modellab[model]), est = per_sd, lo = lo_sd,
@@ -81,3 +63,11 @@ ggsave(file.path(out_dir, "stepwise_coef.png"),
     labs(caption = sprintf("index SD = %.2f h/day (anchor, see calibration_check.csv)",
       h_per_sd)),
   width = 7.5, height = 5, dpi = 120)
+
+ggsave(file.path(out_dir, "pres_stepwise.png"),
+  forest_plot(s[, .(label = unname(modellab[model]), est = per_sd, lo = lo_sd,
+      hi = hi_sd)],
+    "kg CO2e per index SD", "How does the digital measure respond to covariates?",
+    point_col = "#1f4e79", ci_col = "#1f4e79", ci_lwd = 1.6, point_size = 3,
+    base_size = 14),
+  width = 8, height = 4.67, dpi = 150)

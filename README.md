@@ -125,12 +125,11 @@ treats a dta row as one transaction.
   lists (`metadata.md`) and the export data dictionary live at the workspace
   level in `data/metadata/`; the cross-projects data knowledge document is
   `data/common-data.md`. This repo carries a **synced copy at `metadata/`**
-  (next to `R/`) so it runs and publishes stand-alone — the runners'
-  `../metadata` candidate resolves it; sync it from the workspace
+  (next to `R/`) so it runs and publishes stand-alone; sync it from the workspace
   `data/metadata/` when that changes (same rule as `load_common_data.R` and
   `.lintr`). In the TRE keep a copy next to the pipeline at
-  `chalmers/digital_lifestyles/metadata/` — `RUN_TRE.R`/`RUN_MOCK.R` fail
-  fast if it is missing (70 copies the dictionary into every export).
+  `chalmers/digital_lifestyles/metadata/` (`80_run_info.R` copies
+  `../metadata/export_data_dictionary.csv` into every export).
 
 ### Key variables (survey)
 
@@ -160,22 +159,34 @@ sourced in order:
 
 | Script | Purpose |
 |---|---|
-| `RUN_TRE.R` | Entry point: reads the parquet cache (or builds it via `10_load_data.R`), sources 20–75 and `70_run_info.R` in order, then copies the export README + data dictionary into the export and writes a run manifest |
+| `RUN_TRE.R` | Entry point: reads the parquet cache (or builds it via `10_load_data.R`), sources `20`–`80` in order, then copies the export README + data dictionary into the export and writes a run manifest |
 | `RUN_MOCK.R` | Local end-to-end pipeline test on the shared generator (no real data, throwaway output dir) |
 | `verify_export.R` | Post-run invariant checks on a copied export, 20 checks (ladder-N constancy, decomposition ≡ headline, variants ≡ ladder, per-hour identities, anchor consistency, volume-split identity, item z-scaling, calls sample identities) |
 | `00_mock_data.R` | Thin adapter: sources the repo-local synced copy `R/generate_mock_data.R` of the shared generator (canonical master at the workspace `scripts/generate_mock_data.R`; committed in every project repo so this one runs stand-alone) — the single synthetic population for all projects, aviation override included (DL plants: battery/E4/E1/mediation/gradients; faults: duplicates, partial batteries, opt-outs, rent faults, low-spend, no-bank-income) |
 | `load_common_data.R` / `generate_mock_data.R` | Synced identical copies of the shared raw-read core and the shared mock generator (canonical masters at the workspace `scripts/`; sync rule in the file headers) |
 | `10_load_data.R` / `11_read_cache.R` | Project views + parquet cache on top of the shared core (monthly aggregates, endline survey, bank income) / cache reader |
 | `20_filter_participants.R` | Sample filters; **the index item sets (main = prereg minus e-commerce/online selling)**, the battery gate (≥ 8 of 11 answered, the prereg tolerance of ≤ 3 missing), the shared `annualise()` outcome recipe, category groups, person-level coverage table, and the versioned export dir |
-| `30_time_estimate.R` | E4 screen-time parse (raw + 18 h/day rule) and the raw item battery |
-| `40_control_vars.R` | Controls; the frozen M5 complete-case sample; **the pre-registered index construction** (items z-scaled on the analysis sample, mean of answered items, re-standardized) + no-calls variant; the cardinal anchor (bivariate, `h_per_sd` = hours per index SD); the M5 formula on `index` |
-| `41`–`66` | Model checks + **hour-calibration audit**, stepwise ladder (main + no-calls index), decompositions (CO2e/SEK), heterogeneity, equivalence, coverage checks, e-commerce, E4/item-level robustness, E1 mechanisms, DeSO FE, index variants/weightings, rent among stable renters, transport split, tenure/life-stage confound, **E4 diagnostics (65)**, **bank-account coverage analyses (66)** |
-| `67_mechanism.R` | **Pre-registered leisure mechanism (result 3)**: E1 out-of-home / at-home leisure composites, index-vs-leisure gradients, transport & total gradient without/with the mediators (`mech_diag.csv` validates the E1 item codes on the data first) |
-| `68_volume_composition.R` | **Volume vs. composition of the headline gradient** ("buys more" vs. "buys dirtier"): M5 margins in CO2e, emission-relevant spending (kr minus rent) and basket intensity (kg CO2e per 1,000 SEK), the accounting split at sample means (volume component + composition component + covariance residual = headline), budget-share (Engel) gradients per category, and the adjusted D5–D1 index-quintile contrasts (`volume_margins.csv`, `volume_composition.csv`, `budget_shares.csv`, `quintile_desc.csv`, `quintile_contrast.csv`) |
-| `69_calls_diagnostics.R` | **Calls (q11b_2) deep-dive**: calls M0–M5 ladder, separate-vs-conditional item comparison + joint item model (`item_level_joint.csv`), category decomposition (groups + leaves, separate and conditional), age descriptives/specifications, and E1 work outcomes (`calls_*.csv`) |
-| `69_sample_representativeness.R` | Recruitment-stream composition, random-frame benchmark, inverse-probability sampling weights, and stream-specific / IPW gradients |
-| `71`–`75` | Registered out-of-home social/cultural group (`71`), joint age-band interaction test (`72`), calls-sociality diagnostics (`73`), social-media and gaming SEK spending (`74`), and 24-month window travel sensitivity (`75`) |
-| `70_run_info.R` | Run manifest (`run_info.csv`) + copies the export data dictionary (from the central study metadata resolved by the runners into `metadata_dir`) into the export |
+| `40_control_vars.R` | E4 screen-time parse (raw + 18 h/day rule), raw item battery, controls, the frozen M5 complete-case sample, **the pre-registered index construction** (items z-scaled on the analysis sample, mean of answered items, re-standardized) + no-calls variant, the cardinal anchor (bivariate, `h_per_sd` = hours per index SD), and the M5 formula on `index` |
+| `41_model_check.R` | Anchor regressions, **hour-calibration audit**, and **E4 screen-time diagnostics** (`anchor_check.csv`, `calibration_check.csv`, `e4_diagnostics.csv`, `e4_item_correlations.csv`) |
+| `42_stepwise.R` | Stepwise M0–M5 ladder (main + no-calls index) and ladder figures (`stepwise_table.csv`, `stepwise_coef.png`, `pres_stepwise.png`) |
+| `43_decomposition.R` | Category decompositions in CO2e and SEK, out-of-home social/cultural group, and insurance placebo TOST equivalence (`decomp_table.csv`, `sek_table.csv`, `social_cultural_group.csv`, `equivalence_table.csv`) |
+| `45_sample_desc.R` | Sample flow, Cronbach's alpha, E4 reporter attrition/opt-outs, and index/E4 distribution summaries (`sample_flow.csv`, `index_alpha.csv`, `attrition.csv`, `optout.csv`, `descriptives.csv`) |
+| `46_heterogeneity.R` | Subgroup slopes by age, gender, and city status, formal interaction tests, and joint age-band Wald F-test (`het_margins.csv`, `het_interactions.csv`, `age_band_interaction.csv`) |
+| `49_coverage_check.R` | Observed spending, register income, and bank-account coverage checks, ≥ 6 / ≥ 12 observed-month restrictions, and account-stratum / ratio-outcome analyses (`coverage_check.csv`, `coverage_robustness.csv`, `account_groups_desc.csv`, `account_coverage.csv`) |
+| `50_ecommerce.R` | E-commerce level, rest of consumption, share models, income-quintile stratification, and digital-quintile descriptives (`ecommerce_check.csv`, `ecommerce_quintile.csv`, `ecommerce_desc.csv`) |
+| `52_e4_robustness.R` | Per-hour E4 vs anchored-index M0–M5 ladder, category decomposition, and per-SD separate/joint difference test on the E4 subsample (`e4_rq1_robustness.csv`, `e4_rq2_robustness.csv`, `e4_index_test.csv`) |
+| `53_age_spline.R` | Natural-spline age specification and DeSO neighborhood fixed effects (`age_spline_rq1.csv`, `deso_fe.csv`) |
+| `54_item_analyses.R` | Item-level total CO2e gradients and social-media/gaming CO2e and SEK category gradients (`item_level.csv`, `social_games.csv`, `social_spending_sek.csv`) |
+| `55_e1_analyses.R` | Endline E1 work/finance items, work-from-home transport adjustment, short- vs long-distance transport split, and baseline commute diagnostics (`e1_index_outcomes.csv`, `e1_transport_work_home.csv`, `e1_ecommerce_share_controls.csv`, `transport_split.csv`, `commute_diag.csv`) |
+| `59_index_variants.R` | Index construction variants (battery-sample scaling, 13-item index, no-calls) and alternative weightings (device half, activity half, PC1) (`index_variants.csv`, `index_weightings.csv`) |
+| `64_tenure_lifestage.R` | Stable-renter rent gradient and housing-tenure / life-stage confound analyses (`rent_stability_diag.csv`, `rent_stable.csv`, `tenure_desc.csv`, `tenure_sensitivity.csv`, `tenure_strat.csv`) |
+| `67_mechanism.R` | **Pre-registered leisure mechanism (result 3)**: E1 out-of-home / at-home leisure composites, index-vs-leisure gradients, transport & total gradient without/with the mediators (`mech_diag.csv`, `e1_leisure_index.csv`, `e1_leisure_mechanism.csv`) |
+| `68_volume_composition.R` | **Volume vs. composition of the headline gradient** ("buys more" vs. "buys dirtier"): M5 margins in CO2e, emission-relevant spending (kr minus rent) and basket intensity (kg CO2e per 1,000 SEK), the accounting split at sample means, budget-share (Engel) gradients per category, and adjusted D5–D1 index-quintile contrasts (`volume_margins.csv`, `volume_composition.csv`, `budget_shares.csv`, `quintile_desc.csv`, `quintile_contrast.csv`) |
+| `69_calls_diagnostics.R` | **Calls (q11b_2) deep-dive**: calls M0–M5 ladder, separate-vs-conditional item comparison + joint item model (`item_level_joint.csv`), category decomposition (groups + leaves, separate and conditional), age descriptives/specifications, E1 work outcomes, and E1 social-activity associations and adjustment (`calls_*.csv`) |
+| `70_sample_representativeness.R` | Recruitment-stream composition, random-frame benchmark, inverse-probability sampling weights, and stream-specific / IPW gradients |
+| `75_long_window.R` | 24-month window travel sensitivity (`long_window_diag.csv`, `long_window_travel.csv`) |
+| `76_publication_figures.R` | Publication PDF figures built from the exported CSV tables |
+| `80_run_info.R` | Run manifest (`run_info.csv`) + copies the export data dictionary (`../metadata/export_data_dictionary.csv`) and `EXPORT_README.md` into the export |
 
 Outputs go to a dated folder `output/<run date>/` next to the TRE cache
 (defined once in 20; runs never overwrite each other — `run_info.csv`

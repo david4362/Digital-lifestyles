@@ -3,10 +3,8 @@ library(sandwich)
 library(lmtest)
 library(ggplot2)
 
-# Person x category annual emissions, canonical recipe from 20
+# Compare category emissions slopes for social media against combined gaming and console use.
 cat_annual = annualise(monthly_co2e, "co2e")
-
-# Category vectors defined in 20; restaurant added as an out-of-home contrast
 category_targets = list(
   transport = transport_co2e,
   ecom = ecom_co2e,
@@ -14,15 +12,10 @@ category_targets = list(
   restaurant = "restaurant_co2e"
 )
 
-# The q11 columns in analysis_data are the z-scaled items from 40 (scaled on
-# the analysis sample, per the pre-registered construction). Gaming is
-# the sum of the two gaming-frequency z-scores (game console use q11_4 +
-# digital gaming q11b_5), so both exposures are in units of item SDs.
 item_data = copy(analysis_data)
 item_data[, social_media := q11b_3]
 item_data[, gaming := q11b_5 + q11_4]
 
-# social_games: category outcomes y joined per category group
 form_y = sub("^co2e", "y", lm_formula)
 
 social_games = rbindlist(lapply(names(category_targets), function(outcome) {
@@ -56,14 +49,7 @@ social_games = rbindlist(lapply(names(category_targets), function(outcome) {
 social_games[, `:=`(lo = estimate - 1.96 * se, hi = estimate + 1.96 * se)]
 fwrite(social_games, file.path(out_dir, "social_games.csv"))
 
-# Item-level total-emissions gradients. The p-value adjustment is across the
-# 13 item tests. Item texts from the codebook: device-use frequencies
-# q11_1-q11_5 (computer, smartphone, TV, game console, tablet) and
-# digital-activity frequencies q11b_1-q11b_8 (streaming, calls, social
-# media, information search, gaming, digital reading, e-commerce, online
-# selling). The two e-commerce items are NOT part of the main index (see
-# 20) but are kept here so their item-level gradients stay visible;
-# in_main_index records which items the main index contains.
+# Estimate a separate M5 slope on total emissions for each of the 13 survey items and adjust p-values using the Benjamini-Hochberg method.
 item_names = c(paste0("q11_", 1:5), paste0("q11b_", 1:8))
 item_labels = c(
   q11_1 = "Computer", q11_2 = "Smartphone", q11_3 = "TV",
@@ -89,10 +75,6 @@ item_level[, significant_bh := p_bh < 0.05]
 item_level[, `:=`(lo = estimate - 1.96 * se, hi = estimate + 1.96 * se)]
 fwrite(item_level, file.path(out_dir, "item_level.csv"))
 
-# Forest figure, built directly from the final table: one row per item in
-# reversed battery order (Computer at the top of the plot), with the axis
-# labels taken from those same rows, so a label cannot sit on another
-# item's estimate.
 fig = item_level[match(rev(item_names), item), .(
   label = unname(item_labels[item]), est = estimate, lo = lo, hi = hi,
   sig = significant_bh)]
@@ -101,3 +83,36 @@ ggsave(file.path(out_dir, "item_level_forest.png"),
     "Item-level digital gradients",
     point_col = ifelse(fig$sig, "steelblue", "grey50")),
   width = 8.33, height = 5.83, dpi = 120)
+
+# Estimate M5 spending slopes in SEK for social media, gaming, and the re-standardized sum of gaming and console use.
+d_sek = copy(analysis_data)
+d_sek[, gaming_plus_console := as.vector(scale(q11b_5 + q11_4))]
+exposures = c(social_media = "q11b_3", gaming = "q11b_5",
+  gaming_plus_console = "gaming_plus_console")
+
+kr_annual = annualise(monthly_kr[category %notin% excluded_kr], "kr")
+outcomes = list(
+  restaurants = "restaurant_kr",
+  transport = transport_kr,
+  ecom_goods = ecom_kr,
+  digital_services = digital_kr)
+
+social_spending_sek = rbindlist(lapply(names(exposures), function(expo_name) {
+  expo = exposures[[expo_name]]
+  rbindlist(lapply(names(outcomes), function(outcome) {
+    yy = group_annual(kr_annual, outcomes[[outcome]])
+    dd = d_sek[yy, on = "aid", nomatch = 0]
+    dd = dd[complete.cases(dd[, c(expo, "y", covariate_vars), with = FALSE])]
+    f = sub("^co2e", "y", sub("index", expo, lm_formula, fixed = TRUE))
+    m = lm(as.formula(f), data = dd)
+    ct = coeftest(m, vcov. = vcovHC(m, type = "HC3"))[expo, ]
+    est = ct[["Estimate"]]
+    se = ct[["Std. Error"]]
+    data.table(exposure = expo_name, outcome = outcome, unit = "SEK/yr",
+      n = nobs(m), mean = mean(dd$y),
+      per_sd = est, se = se, p = ct[["Pr(>|t|)"]],
+      lo = est - 1.96 * se, hi = est + 1.96 * se,
+      pct_of_mean = 100 * est / mean(dd$y))
+  }))
+}))
+fwrite(social_spending_sek, file.path(out_dir, "social_spending_sek.csv"))

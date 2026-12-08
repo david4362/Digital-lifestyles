@@ -6,39 +6,15 @@ library(patchwork)
 
 source("05_labels.R")
 
-# Volume vs. composition of the headline gradient: is the +kg CO2e per index
-# SD "buys more" (spending volume) or "buys dirtier" (basket composition)?
-# CO2e = intensity x spending, so the gradient splits at sample means into
-#   volume component      = mean intensity x M5 spending gradient
-#   composition component = M5 intensity gradient x mean spending
-#   covariance residual   = headline - volume - composition
-# (OLS slopes of a product are not exactly additive; the residual is the
-# covariance term and is reported, not hidden.) The formal test of the
-# composition margin is the intensity model below; the "M5 + spend_goods"
-# rows are descriptive equal-spending comparisons, NOT alternative headline
-# specifications -- spending is an outcome of the lifestyle and is never a
-# control in the headline models.
-#
-# Emission-relevant spending = non-excluded kr (20) minus rent_kr: rent has
-# no emissions factor (20), so it can carry none of the CO2e gradient, and
-# keeping it in the denominator would make the intensity margin measure
-# housing tenure instead of the basket. spend_total (incl. rent) is reported
-# alongside for continuity with 49's observed spending.
-
-# Person x category annual tables: canonical recipe from 20
-# (>= min_months, annualized, P99 winsor) -- same rule as the headline total
+# Decompose the M5 emissions slope into spending volume excluding rent and carbon intensity per 1,000 SEK of spending.
 ca = annualise(monthly_co2e, "co2e")
 ka = annualise(monthly_kr[category %notin% excluded_kr], "kr")
 
-# Person-level margins. The ca spine is kept in the joins (X[i, on = "aid"]
-# keeps i's rows -- see 40), so every analysis participant carries one row.
 pers = ca[, .(co2e = sum(y)), by = aid]
 pers = ka[, .(spend_total = sum(y)), by = aid][pers, on = "aid"]
 pers = ka[category != "rent_kr", .(spend_goods = sum(y)), by = aid][pers, on = "aid"]
-pers[, intensity := co2e / spend_goods * 1000]  # kg CO2e per 1,000 SEK spent
+pers[, intensity := co2e / spend_goods * 1000]
 pers[, `:=`(log_co2e = log(co2e), log_spend_goods = log(spend_goods))]
-# Ratios and logs are defined on positive emission-relevant spending and
-# positive CO2e only (the && chain also drops people without goods spending)
 pers = pers[co2e > 0 & spend_goods > 0]
 
 base = control_data[, .(aid, age, gender, income, income_scb, income_bank, density,
@@ -49,9 +25,6 @@ unitlab = c(co2e = "kg CO2e/yr", spend_goods = "SEK/yr", spend_total = "SEK/yr",
   intensity = "kg CO2e per 1,000 SEK", log_co2e = "log points",
   log_spend_goods = "log points")
 
-# Margins of the gradient, via m5_row (from 40). log rows give the
-# scale-free comparison: pct_of_mean below turns their slopes into % change
-# per index SD.
 marg = rbindlist(list(
   m5_row(d, "co2e"), m5_row(d, "spend_goods"), m5_row(d, "spend_total"),
   m5_row(d, "intensity"), m5_row(d, "log_co2e"), m5_row(d, "log_spend_goods"),
@@ -64,11 +37,7 @@ marg[, pct_of_mean := fifelse(grepl("^log_", outcome), 100 * (exp(per_sd) - 1),
   100 * per_sd / mean)]
 fwrite(marg, file.path(out_dir, "volume_margins.csv"))
 
-# The M5 CO2e row is the headline M5 itself (same formula, same sample as
-# the 42 ladder), so the split below decomposes exactly the published
-# gradient; verify_export.R checks that identity on the export.
-
-# Accounting split at sample means
+# Split the total emissions slope at the sample means into a volume component, a composition component, and a covariance remainder.
 b_total = marg[outcome == "co2e" & spec == "M5", per_sd]
 se_total = marg[outcome == "co2e" & spec == "M5", se]
 p_total = marg[outcome == "co2e" & spec == "M5", p]
@@ -78,16 +47,13 @@ p_spend = marg[outcome == "spend_goods" & spec == "M5", p]
 b_int = marg[outcome == "intensity" & spec == "M5", per_sd]
 se_int = marg[outcome == "intensity" & spec == "M5", se]
 p_int = marg[outcome == "intensity" & spec == "M5", p]
-mean_int_kg = pers[, mean(intensity)] / 1000  # kg CO2e per SEK
+mean_int_kg = pers[, mean(intensity)] / 1000
 mean_spend = pers[, mean(spend_goods)]
 
 volume_component = mean_int_kg * b_spend
 composition_component = b_int / 1000 * mean_spend
 covariance_residual = b_total - volume_component - composition_component
 
-# One row per component, each carrying its own numbers: the four kg
-# components with their SEs and p-values, then the two shares of the
-# headline and the percentage-point premium (no SE/p by construction).
 comp_row = function(component, unit, estimate, se = NA_real_, p = NA_real_,
   share = NA_real_) {
   data.table(component = component, unit = unit, estimate = estimate, se = se,
@@ -109,11 +75,7 @@ vol_comp = rbind(
       marg[outcome == "spend_goods" & spec == "M5", pct_of_mean]))
 fwrite(vol_comp, file.path(out_dir, "volume_composition.csv"))
 
-# Budget shares (Engel margins): does the extra basket tilt toward particular
-# categories? Share of emission-relevant spending (denominator spend_goods)
-# and of total CO2e, same M5 model, in percentage points per index SD. The
-# top-10 leaves are the largest goods categories by mean spending (rent
-# excluded -- it is outside the emission-relevant denominator).
+# Estimate M5 slopes for the share of spending and emissions in each category, replacing missing values with zero for non-buyers.
 top10 = ka[category != "rent_kr", .(m = mean(y)), by = category][order(-m)][1:10, category]
 targets = c(
   list(transport = transport_kr, ecom = ecom_kr, digital = digital_kr,
@@ -128,7 +90,6 @@ share_res = rbindlist(lapply(names(targets), function(nm) {
     goods_total, on = "aid"]
   yy = ca[category %in% targets_co2e[[nm]], .(cat_co2e = sum(y)), by = aid][
     yy, on = "aid"]
-  # Non-buyers have a zero share, not a missing one
   yy[is.na(cat_kr), cat_kr := 0]
   yy[is.na(cat_co2e), cat_co2e := 0]
   yy = co2e_total[yy, on = "aid"]
@@ -147,11 +108,7 @@ share_res = rbindlist(lapply(names(targets), function(nm) {
 share_res[, `:=`(lo = per_sd_pp - 1.96 * se_pp, hi = per_sd_pp + 1.96 * se_pp)]
 fwrite(share_res, file.path(out_dir, "budget_shares.csv"))
 
-# Quintile contrast: policy-relevant magnitudes. D1-D5 on the index, raw
-# means by quintile and the covariate-adjusted D5-D1 gap (the model replaces
-# index with the quintile factor, so the D5 coefficient IS the adjusted
-# contrast against D1). index_gap_sd records how many index SDs D5 vs D1
-# stand apart, so the contrast is convertible back to a per-SD scale.
+# Compute unadjusted means and M5-adjusted differences between the top and bottom quintiles of the digital index.
 d[, dig_q := cut(index, quantile(index, probs = seq(0, 1, 0.2), na.rm = TRUE),
   labels = paste0("D", 1:5), include.lowest = TRUE)]
 reg_income = scb[, .(aid, register_income = DispInk04 * 100)]
@@ -181,10 +138,6 @@ qc[, index_gap_sd := quintile_desc[dig_q == "D5", mean_index] -
   quintile_desc[dig_q == "D1", mean_index]]
 fwrite(qc, file.path(out_dir, "quintile_contrast.csv"))
 
-# Figures: (1) the accounting split next to the spending-share forest,
-# (2) the quintile means of the two margins and their ratio.
-# Component labels come from the semantic names in vol_comp (named lookup,
-# not positional mapping).
 complab = c(headline_gradient = "Headline gradient",
   volume_component = "Volume (spending)",
   composition_component = "Composition (intensity)",
