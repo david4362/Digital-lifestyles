@@ -186,6 +186,9 @@ sourced in order:
 | `70_sample_representativeness.R` | Recruitment-stream composition, random-frame benchmark, inverse-probability sampling weights, and stream-specific / IPW gradients |
 | `75_long_window.R` | 24-month window travel sensitivity (`long_window_diag.csv`, `long_window_travel.csv`) |
 | `76_publication_figures.R` | Publication PDF figures built from the exported CSV tables |
+| `77_manuscript_visuals.R` | Expected-direction and leisure-adjustment manuscript PDF figures |
+| `78_review_analyses.R` | Supplementary review analyses (stream comparisons, index diagnostics, spending thresholds, 12/24-month windows, accounting/leisure bootstraps, and ordinal leisure probabilities) |
+| `79_reviewer_additions.R` | Reviewer additions (split-sample sociality replication, financial/savings outcomes, income scale, random-frame primary estimates, and household/age sociality confounding and moderation checks) |
 | `80_run_info.R` | Run manifest (`run_info.csv`) + copies the export data dictionary (`../metadata/export_data_dictionary.csv`) and `EXPORT_README.md` into the export |
 
 Outputs go to a dated folder `output/<run date>/` next to the TRE cache

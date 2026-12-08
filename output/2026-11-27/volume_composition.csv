@@ -1,0 +1,8 @@
+component,unit,estimate,se,p,share_of_headline_pct
+headline_gradient,kg CO2e/yr per index SD,223.546513525876,37.6978566796741,3.27171295250033e-09,100
+volume_component,kg CO2e/yr per index SD,203.807756387627,30.0422048147139,1.33009916561032e-11,91.1701789364011
+composition_component,kg CO2e/yr per index SD,31.8549826107641,25.5980797427339,0.213410725971214,14.2498230495001
+covariance_residual,kg CO2e/yr per index SD,-12.1162254725154,,,-5.42000198590122
+volume_share,percent of headline,91.1701789364011,,,
+composition_share,percent of headline,14.2498230495001,,,
+pct_premium,percentage points of the mean,0.509089332146086,,,

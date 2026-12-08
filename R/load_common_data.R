@@ -173,5 +173,6 @@ scb = scb[!is.na(aid)]
 daily_income = fread(file.path(data_dir, "konsumtionskollen", "handels-export-2025-01-13",
   "handels-export-2025-01-13", "kk-handels-income-data-2025-01-10.csv"))
 daily_income[, date := as.Date(date)]
+daily_income[, month := trunc.Date(date, "months")]
 
 rm(deso, deso_density, edu_level, inc_2023)

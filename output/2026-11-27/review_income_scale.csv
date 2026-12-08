@@ -1,0 +1,3 @@
+label,outcome,exposure,n,estimate,se,p,lo,hi,mean_outcome,analysis_status,model_status
+Adjusted (M5 excl. income covariates),disp_income,index,4250,143.943864698135,25.0282093214041,9.48153755728063e-09,94.8885744281829,192.999154968087,3005.11694117647,Interpretable scale: SEK disposable income per index SD,Fitted
+Unadjusted,disp_income,index,4250,54.4742240015244,27.7888566263842,0.050027146816648,0.00806501381139668,108.940382989237,3005.11694117647,Interpretable scale: SEK disposable income per index SD,Fitted

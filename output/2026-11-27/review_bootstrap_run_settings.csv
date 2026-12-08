@@ -1,0 +1,3 @@
+procedure,replicates_requested,seed,resampling_unit,interval,accounting_valid_replicates,minimum_leisure_valid_replicates,maximum_leisure_valid_replicates
+Accounting component bootstrap,1000,20261125,Participant,Percentile 95%,1000,1000,1000
+Paired leisure-adjustment bootstrap,1000,20261125,Participant,Percentile 95%,1000,1000,1000

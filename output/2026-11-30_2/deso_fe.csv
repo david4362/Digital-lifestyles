@@ -1,0 +1,2 @@
+specification,n,n_deso,n_deso_used,median_people_per_deso,people_in_singleton_deso,per_sd,se,p,per_hour,lo,hi
+M5 + DeSO fixed effects (desos with >= 2 people),3258,1633,641,1,992,290.306603635226,55.7062449812192,2.02124499883538e-07,870.492205745201,181.122363472036,399.490843798415

@@ -1,0 +1,3 @@
+label,outcome,exposure,n,estimate,se,p,lo,hi,mean_outcome,analysis_status,model_status
+Random frame,co2e,index,1645,171.368700504716,63.0789139294004,0.00666265651878604,47.734029203091,295.00337180634,5255.44135179011,Random-frame primary headline,Fitted
+Random frame,spend_total,index,1645,9084.63587020563,2671.96816868567,0.000690171959324186,3847.57825958172,14321.6934808295,337176.141095507,Random-frame primary headline,Fitted

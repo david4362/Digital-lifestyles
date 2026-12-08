@@ -125,9 +125,75 @@ spending gradients), and `long_window_diag.csv` plus
 `long_window_travel.csv` (aviation and travel on a fixed 24-month window
 among participants with at least 18 valid months).
 
+## Supplementary Review Analyses (R/78)
+
+`78_review_analyses.R` runs after the main models and writes aggregate-only
+review outputs into the same dated export. It does not write participant-level
+rows. It checks random-frame versus green-area-oversample gradients using the
+pooled M5 index scale; exports recruitment-age counts without inferring an age
+eligibility rule; documents M5 terms and available transaction/emissions
+categories; compares complete and partial index variants; audits baseline-to-
+endline lags and baseline balance; varies the spending-month threshold; and
+compares matched calendar 12-/24-month outcomes under both the historical
+category-month annualization and a zero-filled qualifying-month denominator.
+The 3,000 SEK historical annualization must reproduce the existing M5 headline
+N and coefficient or the review script stops.
+
+Thresholds default to 2,000, 2,500, 3,000, 3,500, and 4,000 SEK. Override them
+with `DIGITAL_REVIEW_THRESHOLDS`, as a comma-separated list that must include
+3,000. The transaction-month gate remains at three. The common-sample threshold
+analysis uses respondents eligible at the highest configured threshold.
+Twenty-four-month comparisons use at least 18 qualifying months, matched to a
+12-month sample with at least three. Category outcomes preserve the historical
+annualization as primary for comparison and separately report zero-purchase
+months as zero across qualifying months. Results are sensitivity analyses,
+not replacements for the registered main specification.
+
+Participant bootstrap intervals for accounting components and coefficient
+attenuation use 1,000 replicates by default; configure with
+`DIGITAL_REVIEW_BOOTSTRAPS` and `DIGITAL_REVIEW_SEED`. The probability analysis
+uses proportional-odds models for sports events, cultural events, and dinner
+guests, predicting questionnaire codes 5--7 (at least monthly) across the
+observed index P5--P95. It uses one complete-case sample for the three items,
+the M5 covariates, and delta-method intervals. Binary logits at each cumulative
+cutpoint provide a descriptive slope diagnostic, not a formal proportional-
+odds test; convergence warnings are included in the export. New probability,
+stream, threshold, window, item, and bootstrap analyses are exploratory unless
+the original registration or addendum explicitly specifies them.
+
+Outputs include `review_stream_*.csv`, `review_recruitment_age_distribution.csv`,
+`review_m5_covariate_dictionary.csv`, `review_transaction_*.csv`,
+`review_endline_*.csv`, `review_index_*.csv`, `review_threshold_*.csv`,
+`review_window_*.csv`, `review_aviation_refresh_comparison.csv`,
+`review_accounting_bootstrap.csv`, `review_leisure_*.csv`, and
+`review_run_info.csv`. The last records the run date, code commit when
+available, current aviation factor, thresholds, bootstrap settings, and data
+scope. `review_aviation_refresh_comparison.csv` compares the October 22 export
+to the current export where matching category rows exist.
+
+`79_reviewer_additions.R` runs after `78` and writes further aggregate
+outputs: `review_sociality_split_sample.csv` and
+`review_sociality_composite.csv` (sociality signature and communicative vs.
+solitary composites derived in the green oversample and tested out of sample in
+the random frame), `review_financial_outcomes.csv` (observed spending /
+disposable income, a savings proxy, and emissions per 100,000 SEK of income),
+`review_income_scale.csv` (disposable-income gradient per index SD, for an
+interpretable scale), `review_random_primary_headline.csv` plus
+`review_random_primary_decomposition.csv` (headline and grouped decomposition on
+the random-frame subset, for treating the random frame as the primary sample),
+and `review_sociality_strata.csv` plus `review_sociality_moderation.csv`
+(communicative and solitary gradients within household and age strata and
+moderation tests).
+
+Run the complete pipeline from `R/` in the TRE with `Rscript RUN_TRE.R` after
+syncing this repository and its `metadata/` copy. `RUN_MOCK.R` also sources
+scripts `78` and `79` with 20 bootstrap replicates by default solely to test code paths;
+its generated synthetic results are explicitly marked test-only and must never
+be reported as substantive findings.
+
 ## Reproducing
 
 `Rscript RUN_TRE.R` from `R/` in the TRE regenerates this whole
-directory into `output/<date>/` next to the cache (scripts 20–80, sourced in
-order; the run copies this README and the data dictionary in and writes
-`run_info.csv`).
+directory into `output/<date>/` next to the cache (scripts `20`–`80`, sourced in
+order; the run copies this README and the data dictionary into the export and writes
+run manifests).

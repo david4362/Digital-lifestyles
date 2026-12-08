@@ -1,0 +1,4 @@
+label,outcome,exposure,n,estimate,se,p,lo,hi,mean_outcome,analysis_status,model_status
+M5 excl. income covariates (income > 0),spend_income_ratio,index,4239,9.06181761864253,6.33084189658439,0.152396299953856,-3.34663249866288,21.4702677359479,126.770244217676,Reviewer outcome: observed spending / disposable income,Fitted
+M5 excl. income covariates (income > 0),savings_proxy,index,4239,-15327.2050940691,2171.03424062398,1.93946762013959e-12,-19582.4322056921,-11071.9779824461,-307235.254041775,Reviewer outcome: disposable income minus observed spending (savings proxy),Fitted
+M5 excl. income covariates (income > 0),co2e_per_100k_income,index,4239,17676.0873707232,9167.18846903251,0.0538983158808325,-291.602028580553,35643.7767700269,189256.849308128,"Reviewer outcome: emissions per 100,000 SEK disposable income",Fitted

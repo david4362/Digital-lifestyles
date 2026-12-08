@@ -1,0 +1,4 @@
+item,n,threshold,odds_ratio_per_index_sd,odds_ratio_lower_95,odds_ratio_upper_95,p,converged,warnings,analysis_status
+sports_event,2474,At least monthly (codes 5-7),1.26465314592194,1.11134984709967,1.43910361230006,0.000368983469308258,TRUE,"",Exploratory binary-threshold sensitivity
+culture_event,2474,At least monthly (codes 5-7),1.14645845170487,1.0384955554508,1.26564526404253,0.00675773457810349,TRUE,"",Exploratory binary-threshold sensitivity
+dinner_guests,2474,At least monthly (codes 5-7),1.20501576911536,1.10315341301805,1.31628383385415,3.49343144314072e-05,TRUE,"",Exploratory binary-threshold sensitivity

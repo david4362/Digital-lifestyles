@@ -1,0 +1,18 @@
+check,value,n,note
+"E4 mean (hours/day, valid reports)",4.37704105710241,2119,"screen_time: parsed h:mm, 0-18 h/day rule applied"
+E4 median (hours/day),3.91666666666667,2119,""
+E4 SD (hours/day),2.37662291437231,2119,""
+E4 95th percentile (hours/day),8.55333333333333,2119,""
+E4 vs main index: anchor slope b (hours per index SD),0.333497074091207,2004,bivariate lm(time ~ index) on valid E4 reporters with a valid index; see anchor_check.csv / calibration_check.csv
+E4 vs main index: HC3 SE of b,0.0589814205025321,2004,""
+E4 vs main index: anchor R2,0.0179167200348984,2004,"weak anchor: per-SD is the headline scale, per-hour is derived"
+E4 vs main index: anchor p,1.78970071479037e-08,2004,""
+"Pearson r, E4 vs main index",0.133853352721919,2004,sqrt of the bivariate anchor R2
+"Pearson r, E4 vs age",-0.0560009430908241,2004,younger report more screen time if negative
+Share of reports with minutes == 0 (h:mm heaping),0.0226521944313355,2119,transcription heaping at whole hours
+"Share of reports with minutes in {0, 30}",0.075035394053799,2119,""
+"Share of reports with minutes in {15, 30, 45}",0.097215667767815,2119,""
+Share reporting exactly 18:00,0,2119,reports at the plausibility cap
+N reports dropped by the > 18 h/day rule,46,2165,""
+N endline respondents with parsed h:mm,2165,2836,opt-outs (not activated / skipped) have no h:mm text
+"E4 vs total CO2e, M5 slope (kg per measured hour)",27.8035940678092,1898,same model as the E4_M5_city row of e4_rq1_robustness.csv; difference vs the index tested in e4_index_test.csv

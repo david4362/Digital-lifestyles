@@ -1,0 +1,8 @@
+outcome,baseline_export,baseline_run,old_aviation_override,current_run_date,current_aviation_override,old_n,old_estimate_per_sd,current_n,current_estimate_per_sd,change_per_sd,comparison_status
+total_co2e,/safe/data/studie_konsumtion_och_attityder/chalmers/digital_lifestyles/output/2026-10-22,,,2026-11-27,0.165853658536585,,,4250,223.546513525876,,Baseline row not found; supply DIGITAL_REVIEW_BASELINE_EXPORT
+total_spending,/safe/data/studie_konsumtion_och_attityder/chalmers/digital_lifestyles/output/2026-10-22,,,2026-11-27,0.165853658536585,,,4250,9690.37762781937,,Baseline row not found; supply DIGITAL_REVIEW_BASELINE_EXPORT
+transport_co2e,/safe/data/studie_konsumtion_och_attityder/chalmers/digital_lifestyles/output/2026-10-22,,,2026-11-27,0.165853658536585,,,4250,65.2594442304628,,Baseline row not found; supply DIGITAL_REVIEW_BASELINE_EXPORT
+aviation_co2e,/safe/data/studie_konsumtion_och_attityder/chalmers/digital_lifestyles/output/2026-10-22,,,2026-11-27,0.165853658536585,,,4250,45.7545779211004,,Baseline row not found; supply DIGITAL_REVIEW_BASELINE_EXPORT
+travel_co2e,/safe/data/studie_konsumtion_och_attityder/chalmers/digital_lifestyles/output/2026-10-22,,,2026-11-27,0.165853658536585,,,4250,21.4974590032284,,Baseline row not found; supply DIGITAL_REVIEW_BASELINE_EXPORT
+aviation_spending,/safe/data/studie_konsumtion_och_attityder/chalmers/digital_lifestyles/output/2026-10-22,,,2026-11-27,0.165853658536585,,,4250,275.873190406635,,Baseline row not found; supply DIGITAL_REVIEW_BASELINE_EXPORT
+travel_spending,/safe/data/studie_konsumtion_och_attityder/chalmers/digital_lifestyles/output/2026-10-22,,,2026-11-27,0.165853658536585,,,4250,1512.64231315673,,Baseline row not found; supply DIGITAL_REVIEW_BASELINE_EXPORT

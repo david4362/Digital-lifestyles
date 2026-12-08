@@ -1,0 +1,7 @@
+label,outcome,exposure,n,estimate,se,p,lo,hi,mean_outcome,analysis_status,model_status
+Green discovery,co2e,communicative,2579,382.72886054417,46.614573472183,3.44894451648543e-16,291.364296538692,474.093424549649,4328.97263050203,"Exploratory communicative-vs-solitary composite, out-of-sample confirmed",Fitted
+Green discovery,co2e,solitary,2579,-99.1097719332978,47.720800411151,0.0379131659755736,-192.642540739154,-5.57700312744183,4328.97263050203,"Exploratory communicative-vs-solitary composite, out-of-sample confirmed",Fitted
+Random confirmation,co2e,communicative,1626,398.913524281958,57.9089173668761,8.05057638264665e-12,285.412046242881,512.415002321036,5237.5867441208,"Exploratory communicative-vs-solitary composite, out-of-sample confirmed",Fitted
+Random confirmation,co2e,solitary,1626,-133.538228878198,69.383971402496,0.0544520356971062,-269.530812827091,2.45435507069374,5237.5867441208,"Exploratory communicative-vs-solitary composite, out-of-sample confirmed",Fitted
+Random confirmation (mutually adjusted),co2e,communicative,1626,410.955720829556,57.2829018992662,1.10560199569128e-12,298.681233106994,523.230208552118,5237.5867441208,"Exploratory communicative-vs-solitary composite, out-of-sample confirmed",Fitted
+Random confirmation (mutually adjusted),co2e,solitary,1626,-170.996476302394,66.7961811137947,0.0105586032119255,-301.916991285432,-40.0759613193563,5237.5867441208,"Exploratory communicative-vs-solitary composite, out-of-sample confirmed",Fitted

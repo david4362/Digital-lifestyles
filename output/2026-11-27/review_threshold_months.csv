@@ -1,0 +1,6 @@
+threshold_sek,n_eligible,mean_qualifying_months,median_qualifying_months,q25_qualifying_months,q75_qualifying_months,n_common_highest_threshold,analysis_status
+2000,4407,11.4640344905832,12,12,12,4382,Post-review exploratory threshold sensitivity
+2500,4400,11.4570454545455,12,12,12,4382,Post-review exploratory threshold sensitivity
+3000,4392,11.4476320582878,12,12,12,4382,Post-review exploratory threshold sensitivity
+3500,4387,11.4296785958514,12,12,12,4382,Post-review exploratory threshold sensitivity
+4000,4382,11.406663623916,12,12,12,4382,Post-review exploratory threshold sensitivity
