@@ -26,8 +26,8 @@ correction, not the confirmatory registered specification. The registered
    outcome into the exposure.
 2. **Every item is z-standardized first** (analysis-sample mean and SD), then
    the index is the unweighted mean of the answered standardized items, then
-   re-standardized to mean 0, SD 1 in the analysis sample. Equal effective
-   item weights are guaranteed in the estimation sample.
+  re-standardized to mean 0, SD 1 in the analysis sample. Items receive equal
+  weights for complete responses; relative weights vary when responses are missing.
 3. **Battery rule:** the pre-registration tolerates up to 3 missing items
    (≥ 10 of 13). The same tolerance is kept as the item set shrinks:
    **≥ 8 of 11** main items answered for sample entry (≥ 7 of 10 for the
@@ -174,8 +174,8 @@ to the current export where matching category rows exist.
 `79_reviewer_additions.R` runs after `78` and writes further aggregate
 outputs: `review_sociality_split_sample.csv` and
 `review_sociality_composite.csv` (sociality signature and communicative vs.
-solitary composites derived in the green oversample and tested out of sample in
-the random frame), `review_financial_outcomes.csv` (observed spending /
+solitary composites compared across the two streams after the pooled data had
+been examined; this is not an independent holdout test), `review_financial_outcomes.csv` (observed spending /
 disposable income, a savings proxy, and emissions per 100,000 SEK of income),
 `review_income_scale.csv` (disposable-income gradient per index SD, for an
 interpretable scale), `review_random_primary_headline.csv` plus
@@ -195,5 +195,5 @@ be reported as substantive findings.
 
 `Rscript RUN_TRE.R` from `R/` in the TRE regenerates this whole
 directory into `output/<date>/` next to the cache (scripts `20`–`80`, sourced in
-order; the run copies this README and the data dictionary into the export and writes
+order, including the manuscript-specific figures in script `77`; the run copies this README and the data dictionary into the export and writes
 run manifests).

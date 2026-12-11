@@ -6,6 +6,10 @@ library(ggplot2)
 review_aviation_factor = (0.08 * 1.5 + 0.08 * 0.20) / 0.82
 review_thresholds = sort(unique(as.numeric(strsplit(Sys.getenv("DIGITAL_REVIEW_THRESHOLDS",
   "2000,2500,3000,3500,4000"), ",", fixed = TRUE)[[1]])))
+if (any(!is.finite(review_thresholds)) || any(review_thresholds <= 0) ||
+    !3000 %in% review_thresholds) {
+  stop("DIGITAL_REVIEW_THRESHOLDS must include 3000 and positive numeric thresholds.")
+}
 review_bootstraps = as.integer(Sys.getenv("DIGITAL_REVIEW_BOOTSTRAPS", "1000"))
 review_probability_grid_n = as.integer(Sys.getenv("DIGITAL_REVIEW_PROBABILITY_GRID_N", "21"))
 review_seed = as.integer(Sys.getenv("DIGITAL_REVIEW_SEED", "20261125"))
@@ -599,6 +603,19 @@ for (threshold in review_thresholds) {
 review_write(rbindlist(review_threshold_month_rows), "review_threshold_months.csv")
 review_write(rbindlist(review_threshold_rows, use.names = TRUE, fill = TRUE),
   "review_threshold_sensitivity.csv")
+review_reference = review_threshold_rows[vapply(review_threshold_rows, function(row) {
+  row$threshold_sek == 3000 & row$sample_definition == "changing_sample" &
+    row$annualization == "observed_category_months" & row$outcome == "co2e" &
+    row$specification == "M5"
+}, logical(1))]
+review_headline = review_current_export[["stepwise_table.csv"]][
+  review_current_export[["stepwise_table.csv"]]$index_variant == variantlab[["main"]] &
+    review_current_export[["stepwise_table.csv"]]$model == "M5_city"]
+if (length(review_reference) != 1L || nrow(review_headline) != 1L ||
+    !isTRUE(review_reference[[1]]$n == review_headline$n) ||
+    !isTRUE(abs(review_reference[[1]]$estimate - review_headline$per_sd) < 1e-5)) {
+  stop("The 3,000 SEK reference does not reproduce the current M5 sample and coefficient.")
+}
 
 # Compare M5 spending and emissions slopes across matched 12-month and 24-month pre-survey windows.
 review_valid_12 = review_valid_months(3000, "calendar_12")

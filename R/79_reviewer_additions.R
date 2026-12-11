@@ -29,10 +29,10 @@ add_green = add_soc[stream == "Green-area oversample"]
 add_random = add_soc[stream == "Random frame"]
 
 add_sociality = rbindlist(lapply(index_main_items, function(item) {
-  g = add_model(add_green, "co2e", item, review_covariates, "Green discovery",
-    "Split-sample sociality: hypothesis generation (green oversample)")
-  r = add_model(add_random, "co2e", item, review_covariates, "Random confirmation",
-    "Split-sample sociality: out-of-sample confirmation (random frame)")
+  g = add_model(add_green, "co2e", item, review_covariates, "Green-area oversample",
+    "Exploratory cross-stream comparison")
+  r = add_model(add_random, "co2e", item, review_covariates, "Random-frame subsample",
+    "Exploratory cross-stream comparison")
   data.table(item = item,
     label = add_item_labels[[item]],
     green_n = g$n, green_estimate = g$estimate, green_lo = g$lo, green_hi = g$hi,
@@ -44,7 +44,7 @@ add_sociality[, selected_in_green := is.finite(green_estimate) &
   green_estimate > 0 & green_p < 0.05]
 add_sociality[, confirmed_in_random := selected_in_green &
   is.finite(random_estimate) & random_estimate > 0 & random_p < 0.05]
-add_sociality[, analysis_status := "Exploratory split-sample sociality replication"]
+add_sociality[, analysis_status := "Exploratory cross-stream comparison; not an independent holdout"]
 review_write(add_sociality, "review_sociality_split_sample.csv")
 
 # Compare communicative (calls and social media) and solitary (streaming and gaming) composites in the green-area and random-frame streams.
@@ -55,19 +55,19 @@ add_green_ps = add_soc[stream == "Green-area oversample"]
 add_random_ps = add_soc[stream == "Random frame"]
 add_composite = rbindlist(list(
   add_model(add_green_ps, "co2e", "communicative", review_covariates,
-    "Green discovery", "Exploratory communicative composite (calls + social media)"),
+    "Green-area oversample", "Exploratory communicative composite (calls + social media)"),
   add_model(add_green_ps, "co2e", "solitary", review_covariates,
-    "Green discovery", "Exploratory solitary composite (streaming + gaming)"),
+    "Green-area oversample", "Exploratory solitary composite (streaming + gaming)"),
   add_model(add_random_ps, "co2e", "communicative", review_covariates,
-    "Random confirmation", "Exploratory communicative composite (calls + social media)"),
+    "Random-frame subsample", "Exploratory communicative composite (calls + social media)"),
   add_model(add_random_ps, "co2e", "solitary", review_covariates,
-    "Random confirmation", "Exploratory solitary composite (streaming + gaming)"),
+    "Random-frame subsample", "Exploratory solitary composite (streaming + gaming)"),
   add_model(add_random_ps, "co2e", "communicative", c("solitary", review_covariates),
-    "Random confirmation (mutually adjusted)", "Exploratory composites entered jointly"),
+    "Random frame (mutually adjusted)", "Exploratory composites entered jointly"),
   add_model(add_random_ps, "co2e", "solitary", c("communicative", review_covariates),
-    "Random confirmation (mutually adjusted)", "Exploratory composites entered jointly")
+    "Random frame (mutually adjusted)", "Exploratory composites entered jointly")
 ))
-add_composite[, analysis_status := "Exploratory communicative-vs-solitary composite, out-of-sample confirmed"]
+add_composite[, analysis_status := "Exploratory cross-stream comparison; not an independent holdout"]
 review_write(add_composite, "review_sociality_composite.csv")
 
 # Estimate M5 slopes without income controls for the spending-to-income ratio, the savings proxy, and emissions per 100,000 SEK of income.
@@ -143,9 +143,23 @@ review_write(add_random_decomp, "review_random_primary_decomposition.csv")
 # Estimate communicative and solitary slopes within household and age strata, and test interactions with children and young adulthood.
 add80_fit = function(data, response, term, covariates, label, status) {
   data = droplevels(data[is.finite(data[[response]])])
+  bad = covariates[vapply(covariates, function(variable) is.factor(data[[variable]]) &&
+    nlevels(data[[variable]]) < 2L, logical(1))]
+  if (nrow(data) < 50L || length(bad)) {
+    return(data.table(label = label, response = response, term = term, n = nrow(data),
+      estimate = NA_real_, se = NA_real_, p = NA_real_, lo = NA_real_, hi = NA_real_,
+      analysis_status = status, model_status = if (nrow(data) < 50L)
+        "Not fit: fewer than 50 observations" else
+        paste("Not fit: single-level factor", paste(bad, collapse = ","))))
+  }
   model = lm(reformulate(covariates, response = response), data = data)
   ct = coeftest(model, vcov. = vcovHC(model, type = "HC3"))
   hit = grep(term, rownames(ct), value = TRUE, fixed = TRUE)[1]
+  if (is.na(hit)) {
+    return(data.table(label = label, response = response, term = term, n = nobs(model),
+      estimate = NA_real_, se = NA_real_, p = NA_real_, lo = NA_real_, hi = NA_real_,
+      analysis_status = status, model_status = "Term not found"))
+  }
   e = ct[hit, ]
   data.table(label = label, response = response, term = hit, n = nobs(model),
     estimate = e[["Estimate"]], se = e[["Std. Error"]], p = e[["Pr(>|t|)"]],

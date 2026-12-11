@@ -2,8 +2,8 @@
 library(ggplot2)
 
 arguments = commandArgs(trailingOnly = TRUE)
-export_dir = if (length(arguments)) arguments[[1]] else "output/2026-10-22"
-preview_dir = if (length(arguments) >= 2) arguments[[2]] else NULL
+export_dir = if (exists("out_dir", inherits = TRUE)) out_dir else if (length(arguments)) arguments[[1]] else "output/2026-10-22"
+preview_dir = if (!exists("out_dir", inherits = TRUE) && length(arguments) >= 2) arguments[[2]] else NULL
 
 read_table = function(filename) {
   read.csv(file.path(export_dir, filename), stringsAsFactors = FALSE,
@@ -114,9 +114,12 @@ adjustment = do.call(rbind, lapply(c("index", "calls"), function(exposure) {
 }))
 adjustment$specification = factor(adjustment$specification,
   levels = c("Socioeconomic controls", "Plus reported leisure"))
+index_n = unique(adjustment$n[adjustment$exposure == "index"])
+calls_n = unique(adjustment$n[adjustment$exposure == "calls"])
+stopifnot(length(index_n) == 1L, length(calls_n) == 1L)
 adjustment$exposure = factor(adjustment$exposure, levels = c("index", "calls"),
-  labels = c("Digital-practice composite\nN = 2,392; both leisure scores",
-    "Calls frequency\nN = 2,389; out-of-home/social score"))
+  labels = c(sprintf("Digital-practice composite\nN = %s; both leisure scores", format(index_n, big.mark = ",")),
+    sprintf("Calls frequency\nN = %s; out-of-home/social score", format(calls_n, big.mark = ","))))
 before = adjustment[adjustment$specification == "Socioeconomic controls", ]
 after = adjustment[adjustment$specification == "Plus reported leisure", ]
 connections = data.frame(exposure = before$exposure, start = before$estimate,

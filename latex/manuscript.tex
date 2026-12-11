@@ -42,7 +42,7 @@ digital-activity frequencies. After adjustment for age, gender, income,
 education, household composition, and urbanity, a one-SD higher
 composite is associated with SEK 9,690 more observed annual spending (95\% CI:
 6,406--12,975), or 3.1\% of the sample mean, and 224 kg CO\textsubscript{2}e
-more per year (95\% CI: 150--297), or 4.8\%. The gradient is carried by
+more per year (95\% CI: 150--297), or 4.8\%. The gradient is strongest for
 communicative practices---calls and social media---whereas streaming and gaming
 show null or negative associations. This communicative pattern was identified
 exploratorily and was also observed in the separately recruited random-frame
@@ -62,7 +62,7 @@ more activities and consumption occur.
 
 Digital technologies are embedded in how people work, communicate, shop, and
 spend leisure time. They can replace travel and material activities, but also
-lower the effort or threshold for konsumtionsinfall and allow more consumption activities to fit into daily
+lower the effort needed to make purchases and allow more consumption activities to fit into daily
 life. Digitalization may therefore reduce the impact of some behaviors, while contributing to increased emissions elsewhere. The net-effect on a person's overall emissions remains unclear.
 
 Research on Information and Communications Technology (ICT) distinguishes its direct footprint from wider changes in production and consumption. Reviews find that these indirect effects can offset or amplify direct emissions, depending on how ICT changes
@@ -72,10 +72,23 @@ pohl2019,lange2020,lehner2025}. Evidence from telecommunications, telework, and 
 shahmohammadi2020}. Service-level comparisons therefore cannot establish whether digitally mediated lives consume more or less overall.
 
 A lifestyle perspective treats ICT as embedded in bundles of work,
-socializing, mobility, and provisioning \citep{ropke2012}. Time or money saved through the use of ICT can be devoted to other activities, so an efficiency gain in one activity need not reduce consumption overall \citep{lange2020,wiedmann2020}. The same reasoning applies to additional purchases. A purchase may increase total spending or displace expenditure elsewhere. For example, someone who buys clothing after seeing it advertised on social media may spend more overall or forgo another purchase. Prior studies largely examine self-reports or particular products, rather than overall observed consumption \citep{vogel2014,verduyn2017,taylor2016,djafarova2021}. We therefore examine whether ICT use is associated with higher or lower spending across the whole budget. We use total expenditure as an approximate indicator of lifestyle emissions, which also depend on the composition of spending.
+socializing, mobility, and provisioning \citep{ropke2012,warde2005}. Time or
+money saved through ICT may be devoted to other activities, so efficiency in
+one activity need not reduce consumption overall \citep{lange2020,wiedmann2020}.
+Similarly, a purchase prompted by social-media advertising may increase total
+spending or displace another purchase. Existing studies of social comparison
+and marketing largely examine self-reports or particular products
+\citep{vogel2014,verduyn2017,taylor2016,djafarova2021}.
+
+Related research examines firm and household digitalization in cross-country
+panels \citep{kopp2023}, digital adoption and household consumption emissions in
+China \citep{li2024,liu2026}, and the life-cycle footprint of digital content
+\citep{istrate2024}. We complement these approaches by relating specific
+digital practices to transaction-observed spending and assigned emissions
+across consumption categories in Sweden.
 
 Because carbon footprints rise with affluence, socioeconomic adjustment is
-essential \citep{ivanova2016,oswald2020,wiedmann2020}. Transaction data allow
+important \citep{ivanova2016,oswald2020}. Transaction data allow
 digital engagement to be examined against broad observed expenditure rather
 than a single product category \citep{andersson2023}. Using linked survey, bank-transaction, and register data from Swedish adults,
 we test whether frequent digital practices are associated with total spending
@@ -121,7 +134,8 @@ participant--category combination observed in at least three valid months,
 annual emissions are calculated as the sum over observed months divided by the
 number of observed months and multiplied by 12. Annual emissions are winsorized
 at the category-specific 99th percentile before categories are summed. The
-primary outcome is total annual consumption-based CO\textsubscript{2}e.
+primary outcome is total annual transaction-assigned CO\textsubscript{2}e;
+rent has no assigned emissions factor.
 
 Only months with more than SEK 3,000 in non-excluded spending qualify as valid;
 months below this threshold are not included in the annualization denominator.
@@ -144,7 +158,6 @@ the corresponding transaction amounts using the same observation window and
 annualization rule.
 
 \subsection{Digital-practice composite}
-to observed consumption outcomes. We treat their inclusion as a
 The baseline battery records frequency of use for five devices and eight
 digital activities over three months (six ordered response categories). The
 registered 13-item index included all items; the preferred 11-item composite
@@ -274,19 +287,12 @@ emissions gradient remains after adjusting for income.
 	\label{fig:headline}
 \end{figure}
 
-A separate endline measure of mobile-phone screen time correlated only weakly
-with the index ($r=0.134$). Its adjusted emissions estimate was imprecise
-($28$ kg/yr per measured hour; 95\% CI: $-15$ to $71$), rather than establishing
-a negligible association. The standardized index coefficient was larger in
-their joint model (Supplementary Information). %This I do not understand?? Maybe remove the screen-time index from main and only include in SI?
-
-Because footprints are assigned to the observed expenditures, the carbon
-estimate is an environmental characterization of the spending pattern rather
-than an independent replication of it. There was no clear association with
-emissions per 1,000 SEK spent ($p=0.213$). The results therefore point to
-greater monetary expenditure, without clear evidence of a more carbon-intensive
-spending mix. The exploratory spending--intensity accounting split is reported
-in the Supplementary Information; neither margin measures physical quantities. %this reads a bit weird, it is obvious that the emissions are based on the spending so the interesting part is if spending patterns corretale in a way that increase the carbon intesnity and this is what should be reported. Change. 
+The spending mix was not clearly more carbon-intensive: emissions per
+1,000 SEK of emission-relevant spending, excluding rent, were 0.12 kg higher
+per index SD (95\% CI: $-0.07$ to $0.32$; $p=0.213$). The interval is
+compatible with both a small decrease and an increase in intensity. An
+exploratory spending--intensity accounting split is in the Supplementary
+Information; neither margin measures physical quantities.
 
 The registered 13-item composite gave a somewhat larger estimate ($257$ kg per SD;
 95\% CI: $182$--$332$). Excluding calls reduced the estimate to $155$ kg
@@ -300,9 +306,8 @@ register income reduced the estimate to 172--200 kg per SD but did not remove
 the positive association (Supplementary Information).
 
 \subsection{A sociality signature across digital practices}
-The item-level results follow a consistent and unanticipated pattern: the
-gradient is carried by digital practices that connect people to other people,
-not by solitary screen use. Calls had the largest separate gradient ($374$ kg
+The exploratory item-level results showed the strongest positive gradients for
+communicative practices. Calls had the largest separate annual gradient ($374$ kg
 per SD; Benjamini--Hochberg adjusted $p<0.001$) and remained strongly
 associated with emissions conditional on the other ten revised-index items
 ($329$ kg). Social media was second ($214$ kg separately; $121$ kg
@@ -311,38 +316,25 @@ associated with emissions ($-85$ kg separately; $-159$ kg conditionally;
 95\% CI: $-233$ to $-85$), and gaming was weakly negative ($-65$ kg; not
 significant after multiplicity adjustment).
 
-This pattern was exploratory. We compared item-level estimates across the two
-disjoint recruitment streams; because the pooled results had already been
-examined, this is a cross-stream replication rather than an independent holdout
-test. %too much information, remove these two? 
-Only calls and social media showed significant positive gradients in the random frame
-(calls $425$ kg per SD, $p<0.001$; social media $189$ kg, $p=0.001$), while
-device-ownership items did not. A communicative composite (calls and social
-media) was $399$ kg per SD in the random frame (95\% CI: $285$--$512$), and
-entered jointly with a solitary composite (streaming and gaming) the
-communicative gradient was $411$ kg ($p<0.001$) and the solitary gradient
-$-171$ kg ($p=0.011$). %I do not really understand this? 
-The sociality signature is exploratory in origin and
-consistent across the two recruitment streams (Supplementary Information).
+The positive associations for calls and social media were also observed in the
+separately recruited random-frame subsample. This cross-stream comparison is
+exploratory, not an independent holdout test, because the pooled data had
+already been examined (Supplementary Information).
 
 Social-media frequency was positively associated with restaurant (SEK 1,295;
 5.7\%), transport (SEK 1,134; 5.6\%), and e-commerce-intensive spending
 (SEK 841; 2.3\%) per SD. Gaming instead predicted lower transport
 (SEK $-856$; $-4.2$\%) and higher digital-service spending (SEK 485; 6.7\%).
-These exploratory contrasts do not identify platform effects.
-
-%What does platform effects mean? Explain. 
+These exploratory contrasts do not establish that using social media or playing
+games causes the differences in spending.
 
 More frequent calls were associated with a higher mean out-of-home/social
-activity score (0.149 points on the 1--7 scale per calls SD). On the same
-2,389 participants, the calls--emissions coefficient was 350.9 kg per SD before
-including this activity score and 334.6 kg afterwards, a reduction of 4.6\%.
-The transport coefficient was essentially unchanged (141.9 versus 141.2 kg).
-Thus, differences in these reported activities statistically accounted for
-little of the calls association; they did not explain it away
-(Supplementary Information). %Explain this using an example maybe or something that makes it easier to follow. 
-
-%The estimates, are they yearly emission estimates? 
+activity score (0.149 points on the 1--7 scale per calls SD). Among the same
+2,389 participants, the adjusted calls gradient was 351 kg CO\textsubscript{2}e
+per year per SD; additionally accounting for the activity score changed it to
+335 kg, a 4.6\% reduction in the coefficient. Thus, the measured activities
+accounted statistically for little of the association, although this comparison
+cannot establish a causal pathway (Supplementary Information).
 
 \begin{figure}[htbp]
 	\centering
@@ -361,7 +353,8 @@ little of the calls association; they did not explain it away
 We expected digital substitution to produce negative gradients for out-of-home
 social and cultural consumption and transport, positive gradients for goods and
 digital services, and no gradient for insurance. These expectations were
-preregistered. The first two were not supported.
+preregistered; the preferred 11-item exposure differs from the registered
+index. The first two expectations were not supported with the preferred index.
 Figure~\ref{fig:expected-directions} contrasts the expected directions with
 the observed grouped outcomes.
 
@@ -423,14 +416,15 @@ More digitally engaged participants did not report less out-of-home or social
 activity. A one-SD higher digital-practice composite was associated with a
 0.073-point higher mean out-of-home/social-activity score (95\% CI:
 0.037--0.109; $p<0.001$) and a 0.137-point higher at-home score (95\% CI:
-0.101--0.172; $p<0.001$), both on the 1--7 frequency scale. 
-%for the mean out-of-home/social-activity score - Maybe considering a more intuitive number such as percentages here? 
-These are modest
-shifts in ordered-category scores, not percentage increases in activity or
-time spent.
+0.101--0.172; $p<0.001$), both on the 1--7 frequency scale. These are shifts
+in ordered-category scores, not percentage increases in activity or time spent.
 Positive associations were observed for attending sports events (0.164 points),
 attending cultural events (0.088), hosting dinner guests (0.137), and dancing
-(0.144), as well as for audiobooks, music, films, and television series.
+(0.144), as well as for audiobooks, music, films, and television series. For
+illustration, exploratory models estimated that the probability of hosting
+dinner guests at least monthly was 34.5\% at the fifth index percentile and
+46.8\% at the 95th, a 12.3-percentage-point difference (95\% CI: 6.8--17.7;
+Supplementary Information).
 
 On the same 2,392 participants, we first estimated the digital-practice
 coefficient with the full socioeconomic adjustment set, then added both activity
@@ -504,19 +498,14 @@ more consumption-intensive lives. Calls were associated with observed social
 activity, but adjustment explained little of their emissions gradient. The
 pattern does not distinguish social connectedness from occupational intensity,
 busyness, or a generally active lifestyle.
-The single-adult recruitment frame may make this interpretation particularly
-relevant: making calls is needed to organize social lives and activities outside the
-household. %NOt sure this is smart? 
-However, we did not establish that single adults are more socially active than adults in multi-adult households. Household size and the presence
-of children are adjusted for, and the communicative gradient held within strata
-defined by children and by age band (Supplementary Information), so it is not an
-artifact of household composition or life stage. These adjustments do not,
-however, capture social networks or the time spent coordinating them.
+The single-adult recruitment frame limits comparisons with other household
+types. Associations within strata defined by children and age are reported in
+the Supplementary Information, but these adjustments do not rule out
+confounding by household circumstances, life stage, or social networks.
 Advertising, social comparison, and
 self-presentation could contribute to the social-media pattern
 \citep{vogel2014,taylor2016,djafarova2021}, but we did not measure these mechanisms, and the sociality pattern itself was identified after seeing the data. It should be treated as an exploratory hypothesis rather than evidence
-that particular platforms increase or reduce consumption.
-%Plattforms as in sociual media platforms?
+that social media or gaming causes changes in consumption.
 
 Service-level comparisons are important, but their boundaries can miss
 activities added, displaced, or reorganized elsewhere in everyday life
@@ -537,7 +526,8 @@ baseline survey, while screen time and leisure were measured later. Infrequent
 purchases, especially flights, may be poorly represented by this window. The
 sampling frame covered single-adult households connected to a digital mailbox,
 and the analytical sample pools a random frame with a non-random green-area
-oversample. Participants consists of a group willing to connect their bank accounts, making them both ICT savvy and high trust. Adjustment for account count
+oversample. Participants were willing and able to connect their bank accounts;
+their digital skills and trust may differ from those of nonparticipants. Adjustment for account count
 and restrictions based on spending relative to register income reduced but did not remove the association; those restrictions can themselves select people by
 real saving, borrowing, or household financial arrangements. These checks do
 not establish population representativeness. We therefore report recruitment-stream-specific and sampling-weighted
@@ -546,15 +536,14 @@ frame for observed selection.
 
 \section{Conclusion}
 
-The policy implications of this work is that the climate benefits of ICT should not be assumed from technical substitution alone. A useful climate assessment should therefore distinguish whether a
+The climate benefits of ICT should not be assumed from technical substitution alone. A useful climate assessment should distinguish whether a
 digital service (i) displaces a physical activity or purchase, (ii) facilitates
 an additional activity or purchase, or (iii) changes only the efficiency of an
 activity that would otherwise occur. It should also examine whether lower
 transaction costs, saved time, or complementary travel expand consumption
 elsewhere in the lifestyle. Digital communication may be efficient for a
-specific interaction while still increasing the amount or material intensity of
-associated social and consumption activities. When studying digitalization, scholars needs to assess its whole-lifestyle
-effects and to pair efficiency improvements with attention to total consumption volume.
+specific interaction while being associated with more material activity.
+Assessments should therefore consider whole-lifestyle effects and total consumption.
 
 For research, the next step is longitudinal evidence that can distinguish digital tools as causes, mediators, and markers of consumption-intensive lifestyles.
 
@@ -563,8 +552,8 @@ The analysis plan was registered on 3 September 2026, before the research team
 analysed digital-practice exposures in the linked data
 (\href{https://doi.org/10.17605/OSF.IO/RE7BS}{doi:10.17605/OSF.IO/RE7BS}). The
 preferred index excludes e-commerce and online selling because they directly
-measure purchase channels; the preregistered 13-item result is retained as a
-sensitivity analysis. Spending, measured screen time, account coverage, and
+measure purchase channels; a 13-item estimate is retained as a sensitivity
+analysis but does not restore all registered specifications. Spending, measured screen time, account coverage, and
 item-level diagnostics are exploratory. Prior data access, deviations, and the
 status and specification of each analysis are detailed in the Supplementary
 Information.

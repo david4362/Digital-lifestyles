@@ -16,8 +16,8 @@
 
 \title{Supplementary Information:\\
 Beyond screen time: linking digital practices to spending and carbon footprints}
-\author{David Andersson and Mikael Eriksson$^{1}$, Matthias Lehner$^{2}$\\[0.4em]
-\small $^{1}$Chalmers Next Labs, Gothenburg, Sweden\\
+\author{David Andersson$^{1}$, Mikael Eriksson$^{1}$, Matthias Lehner$^{2}$\\[0.4em]
+\small $^{1}$Chalmers Next Labs, Chalmers University of Technology, Gothenburg, Sweden\\
 \small $^{2}$The International Institute for Industrial Environmental Economics (IIIEE), Lund University, Lund, Sweden}
 \date{\today}
 
@@ -248,9 +248,9 @@ the home.
 
 \section{Analysis classification}
 Table~\ref{tab:analysis-classification} distinguishes the original registration,
-the post-registration correction to the composite, analyses prospectively
-specified in the addendum, and later exploratory diagnostics. The labels refer
-to analysis status, not evidential quality.
+the post-registration correction to the composite, and exploratory analyses.
+Additional analyses described in an addendum draft are treated as exploratory.
+The labels refer to analysis status, not evidential quality.
 
 \begin{table}[htbp]
 	\centering
@@ -263,11 +263,27 @@ to analysis status, not evidential quality.
 		\midrule
 		Original registration & 13-item net gradient; grouped consumption decomposition and placebo; leisure mechanism; age, gender, and urbanity heterogeneity & stepwise\_table.csv; decomp\_table.csv; social\_cultural\_group.csv; equivalence\_table.csv; e1\_leisure\_mechanism.csv; het\_margins.csv \\
 		Post-registration correction & Preferred 11-item composite excluding e-commerce and online selling, with the registered 13-item composite retained as a sensitivity analysis & index\_variants.csv \\
-		Prospectively specified addendum & Item-level models; named social-media/gaming contrast; measured screen time; account coverage; telework; flexible age adjustment & item\_level.csv; item\_level\_joint.csv; social\_games.csv; e4\_index\_test.csv; account\_coverage.csv; e1\_transport\_work\_home.csv; age\_spline\_rq1.csv \\
+		Exploratory; described in addendum draft & Item-level models; social-media/gaming contrast; measured screen time; account coverage; telework; flexible age adjustment & item\_level.csv; item\_level\_joint.csv; social\_games.csv; e4\_index\_test.csv; account\_coverage.csv; e1\_transport\_work\_home.csv; age\_spline\_rq1.csv \\
 		Exploratory & Spending and volume--composition analyses; calls--sociality diagnostics; social-media/gaming category spending; longer-window travel; stream and household/age robustness; reviewer-requested scale and income outcomes & sek\_table.csv; volume\_composition.csv; calls\_social\_activity\_*.csv; social\_spending\_sek.csv; long\_window\_travel.csv; representativeness\_gradients.csv; review\_*.csv \\
 		\bottomrule
 	\end{tabular}}
 \end{table}
+
+The registered plan specified insurance and health care as placebo categories;
+only insurance is reported here. The main analyses use the 11-item rather
+than the registered 13-item exposure, and the 13-item sensitivity estimate does
+not restore all other registered specifications. In particular, the plan
+specified a 16-hour screen-time upper limit and mean-centered income; the
+analyses use an 18-hour limit and log-transformed income measures. The plan also
+specified 95th-percentile, uncapped, and median-regression outlier checks; these
+are not reported in this supplement.
+
+For the four reported grouped emissions outcomes, applying Holm's correction
+to the unadjusted two-sided $p$ values gives $p<0.001$ for social/cultural
+consumption and e-commerce-intensive goods, $p=0.0011$ for digital services,
+and $p=0.0135$ for transport. This is a sensitivity calculation on the
+preferred 11-item analyses, not a reconstruction of the registered 13-item
+analysis.
 
 \section{Additional robustness}
 The positive total-emissions gradient persisted across alternative composite
@@ -621,13 +637,13 @@ also not statistically significant ($F_{3,4232}=1.15$, $p=0.329$).
 		confidence intervals.}
 \end{figure}
 
-\section{Cross-stream replication and additional reviewer analyses}
+\section{Cross-stream comparison and additional reviewer analyses}
 
 \subsection{Cross-stream comparison of the sociality signature}
 The item-level sociality pattern was identified exploratorily in the pooled
 sample. We compared item-level estimates across the two disjoint recruitment
 streams. Because the pooled results had already been examined, the random-frame
-analysis is a cross-stream replication, not an independent holdout test. Among
+analysis is a cross-stream comparison, not an independent holdout test. Among
 the eleven items, only calls and social media showed significant positive
 gradients in the random-frame subsample (calls $425$ kg per SD, $p<0.001$;
 social media $189$ kg, $p=0.001$); device and ownership items did not show
@@ -716,9 +732,9 @@ about SEK 5,400 unadjusted. Because the headline model also adjusts for income,
 the emissions gradient persists net of this income difference.
 
 \subsection{Spending relative to income}
-Observed spending as a share of disposable income did not increase significantly
-with the index ($p=0.15$), indicating that the higher spending scales roughly
-with income rather than representing a disproportionately larger budget share.
+The association of observed spending as a share of disposable income with the
+index was uncertain ($p=0.15$); this does not establish that the budget share is
+unchanged.
 A savings proxy (disposable income minus observed spending) was likewise not
 significantly related to the index ($p=0.48$), and emissions per 100,000 SEK of
 disposable income rose only marginally ($p=0.05$).
