@@ -98,7 +98,7 @@ exposure is a formative composite of heterogeneous practices, not a measure of
 one latent trait or total time online; outcomes represent expenditure and its
 assigned emissions, not physical quantities consumed.
 
-\section{Data}
+\section{Methods}
 
 \subsection{Sample}
 We use a dataset that links surveys, bank transactions, user-profile
@@ -121,10 +121,6 @@ Of 12,153 baseline participants, 11,172 satisfy the digital-battery response
 rule. Requiring at least three transaction months with non-excluded spending
 above SEK 3,000 leaves 4,392 participants. Linkage and complete adjustment data
 yield the fixed main analysis sample of 4,250.
-
-The Swedish Ethical Review Authority approved the recruitment, consent, and
-data-handling procedures (Ref. 2024-01766-02). All methods followed relevant
-guidelines and regulations, and all participants gave informed consent.
 
 \subsection{Consumption-based carbon footprints}
 Transactions are assigned to consumption categories and converted to kilograms of carbon-dioxide
@@ -178,7 +174,7 @@ Controls include age, gender, income measures, education, household composition,
 population density, and major-city residence. Exact age enters linearly; a
 natural-spline sensitivity analysis relaxes this assumption.
 
-\section{Empirical strategy}
+\subsection{Empirical strategy}
 
 \subsection{Net gradient}
 We estimate cross-sectional ordinary least-squares models of the form
@@ -262,8 +258,8 @@ annual spending after full adjustment (95\% CI: 6,406--12,975; $p<0.001$), or
 
 The corresponding fully adjusted environmental gradient was $224$ kg
 CO\textsubscript{2}e per SD (95\% CI: $150$--$297$; $p<0.001$), equivalent
-to 4.8\% of mean annual emissions of 4,689 kg. The sequential adjustment
-models are reported in the Supplementary Information.
+to 4.8\% of mean annual emissions of 4,689 kg (Figure~\ref{fig:headline}).
+The sequential adjustment models are reported in the Supplementary Information.
 
 In the random-frame subsample ($N=1,645$), the same
 fully adjusted gradient was $171$ kg CO\textsubscript{2}e per SD (95\% CI:
@@ -307,7 +303,7 @@ the positive association (Supplementary Information).
 
 \subsection{A sociality signature across digital practices}
 The exploratory item-level results showed the strongest positive gradients for
-communicative practices. Calls had the largest separate annual gradient ($374$ kg
+communicative practices (Figure~\ref{fig:practice-signature}). Calls had the largest separate annual gradient ($374$ kg
 per SD; Benjamini--Hochberg adjusted $p<0.001$) and remained strongly
 associated with emissions conditional on the other ten revised-index items
 ($329$ kg). Social media was second ($214$ kg separately; $121$ kg
@@ -566,6 +562,21 @@ restrictions. Disclosure-controlled aggregate results and analysis code are
 available at \url{https://github.com/david4362/Digital-lifestyles}. Requests
 for controlled data access should be directed to the project data controller
 and are subject to the required approvals.
+
+\section*{Ethics statement}
+The Swedish Ethical Review Authority approved the recruitment, consent, and
+data-handling procedures (Ref. 2024-01766-02). All methods followed relevant
+guidelines and regulations, and all participants gave informed consent.
+
+\section*{Conflict of interest statement}
+D.A. is the founder and owner of Svalna AB, which developed the mobile app and
+data-collection infrastructure used for this study and has since ceased
+consumer-facing operations. Carbon footprint estimation follows the methodology
+described above \citep{andersson2020,andersson2023}; transaction categorisation
+was provided by Tink AB, and emission coefficients were provided by Svalna AB.
+Statistical analysis, interpretation of results, and manuscript preparation were
+conducted independently of Svalna AB. The remaining authors declare no competing
+interests.
 
 \section*{Acknowledgements}
 This work was supported by the Swedish Research Council for Sustainable
