@@ -24,6 +24,20 @@ Beyond screen time: linking digital practices to spending and carbon footprints}
 \begin{document}
 \maketitle
 
+\begin{center}
+\textbf{Supplementary Information}\\
+Questionnaire items, sample characteristics, additional methods, sensitivity
+analyses, and results.
+\end{center}
+
+Unless stated otherwise, an association or gradient is the estimated difference
+in an outcome for a one-standard-deviation (SD) higher digital-practice score.
+The fully adjusted models, called M5 in the tables, account for age, gender,
+income, education, household composition, and geography. HC3 is the method
+used to calculate standard errors that allow the spread of unexplained outcomes
+to vary across participants. Confidence intervals (CI) describe uncertainty in
+the estimates; they do not establish that digital practices caused a difference.
+
 \section{Sample population and external validity}
 
 \subsection{Recruitment frames and eligibility}
@@ -39,12 +53,11 @@ with electronic identification (BankID), bank-account linkage through a secure
 interface, and consent to survey participation and registry linkage.
 
 Unlike analyses designed to estimate population means from the random frame,
-the present associational analysis pools participants from both
-streams. This increases precision but means that the unweighted analytical
-sample is not nationally representative. The target population is further
-restricted by design to adults in single-adult households connected to a
-digital mailbox and by participation requirements involving a smartphone and
-bank-account linkage.
+this study combines participants from both streams to estimate associations
+more precisely. The resulting unweighted sample is not nationally
+representative. In particular, the study was designed for adults in
+single-adult households connected to a digital mailbox who could use a
+smartphone and link a bank account.
 
 \subsection{Sample construction}
 Table~\ref{tab:sample-flow} reports the sample-construction stages from the
@@ -52,7 +65,12 @@ digital-lifestyles pipeline. A valid transaction month has more than SEK 3,000
 in non-excluded spending, and at least three such months are required within
 the year preceding the baseline survey. The large reduction between the survey
 and transaction stages reflects bank linkage and transaction-coverage
-requirements, not item nonresponse alone.
+requirements, not item nonresponse alone. For each category, annual spending
+and emissions are estimated from the months in which that category was
+observed, provided at least three valid months were observed for that category.
+For example, SEK 1,000 across four observed months corresponds to
+SEK 3,000 per year before the category-specific upper cap is applied. This is
+an illustration of the calculation, not a participant's result.
 
 \begin{table}[htbp]
 	\centering
@@ -125,11 +143,13 @@ they cannot assess selection on unobserved characteristics.
 	\end{tabular}}
 \end{table}
 
-Inverse-probability weights for entering the analysis from the random frame
-were estimated from age group, gender, and major-city residence, trimmed at the
-99th percentile, and normalized to mean one. The normalized weights ranged
-from 0.54 to 1.65 (median 1.00), and the Kish effective sample size was 1,510
-of 1,645. The positive spending and emissions gradients appeared in both
+We also weighted the random-frame sample to account for observed differences
+in age group, gender, and major-city residence between invited and included
+participants. Groups less likely to enter the analysis received more weight;
+weights were capped at the 99th percentile and normalized to average one. They
+ranged from 0.54 to 1.65 (median 1.00). The Kish effective sample size, which
+reflects the loss of precision from unequal weights, was 1,510 of 1,645.
+Positive spending and emissions associations appeared in both
 recruitment streams and remained positive after weighting the random-frame
 subset (Table~\ref{tab:representativeness-gradients}).
 
@@ -208,8 +228,9 @@ It therefore cannot distinguish occupational video meetings from private
 communication. Analyses of this item are interpreted as exploratory diagnostics
 of a mixed communication measure.
 
-Response codes 1--6 are treated numerically. Each item is standardized using
-its nonmissing mean and SD in the frozen main analysis sample. For respondents
+Response codes 1--6 are treated numerically. For each item, we subtract its
+mean and divide by its standard deviation (SD), using available responses in
+the main analysis sample. For respondents
 answering at least eight of the 11 retained items, the raw composite is the mean
 of their answered standardized items; missing items are omitted, not replaced
 with zeros. The raw composite is then standardized in the main analysis sample.
@@ -392,10 +413,12 @@ and measurement periods: baseline practice frequencies and a later one-week
 mobile screen-time report.
 
 \subsection{Spending and intensity accounting}
-The exploratory split uses the same 4,250 participants and covariates as the
-headline model (\texttt{volume\_composition.csv}). Let $S_i$ be annual
-emission-relevant spending, excluding rent, and $I_i=Y_i/S_i$ be emissions
-intensity in kg per SEK. Writing $Y_i=I_i S_i$ gives
+This exploratory accounting exercise asks whether the emissions association
+is more closely related to how much people spend or to the emissions assigned
+per krona spent. It uses the same 4,250 participants and adjustments as the
+headline model (\texttt{volume\_composition.csv}). Let $Y_i$ be annual
+assigned emissions, $S_i$ annual emission-relevant spending excluding rent,
+and $I_i=Y_i/S_i$ emissions intensity in kg per SEK. Writing $Y_i=I_i S_i$ gives
 \[
 Y_i=\bar I S_i+\bar S I_i+(I_i-\bar I)(S_i-\bar S)-\bar I\bar S.
 \]
@@ -405,7 +428,10 @@ therefore satisfies
 \beta_Y=\bar I\beta_S+\bar S\beta_I+
 \beta_{(I-\bar I)(S-\bar S)}.
 \]
-The estimated components are 203.8 kg per SD for spending at mean intensity,
+The first component represents the spending association evaluated at average
+intensity; the second represents the intensity association evaluated at
+average spending. The remainder accounts for their combined variation. The
+estimated components are 203.8 kg per SD for spending at mean intensity,
 31.9 kg for intensity at mean spending, and $-12.1$ kg for the centered-product
 remainder, summing to the 223.5 kg headline coefficient. These are monetary
 accounting components, not physical consumption quantities or causal pathways.
@@ -424,11 +450,12 @@ the activity scores. For example, the total-emissions coefficient changes from
 10.4\%. This is a change in an estimated association, not a reduction in an
 individual's emissions. Leisure covers the year before endline, while outcomes
 use transaction months before baseline; stability across these periods has not
-been verified.
+been verified. Table~\ref{tab:leisure-adjustment} reports the comparisons.
 \begin{table}[htbp]
 	\centering
 	\caption{Change in the digital-practice gradient after adjustment for
 		reported leisure activities ($N=2,392$).}
+	\label{tab:leisure-adjustment}
 	\begin{tabular}{@{}llrrr@{}}
 		\toprule
 		Outcome & Additional adjustment & kg CO\textsubscript{2}e/SD & 95\% CI & Attenuation \\
@@ -444,20 +471,21 @@ been verified.
 \end{table}
 
 A paired participant bootstrap (\texttt{review\_leisure\_adjustment\_bootstrap.csv};
-1,000 resamples), resampling the same individuals within each comparison, gives the
+1,000 resamples), repeatedly resampling participants and using the same
+participants for both models in each comparison, gives the
 total-emissions attenuation as 10.4\% (95\% CI: 4.1--19.6) and the transport
 attenuation as 9.9\% (95\% CI: $-3.0$--45.6).
 
 \subsection{Adjusted probabilities of reported activities}
-To make the leisure associations more intuitive, we fitted proportional-odds
-ordinal models for three preselected endline activities and estimated the
-adjusted probability of doing each at least monthly (response $\geq 5$),
-standardized over the observed covariate distribution, at the 5th and 95th
-percentiles of the index (\texttt{review\_leisure\_probability\_curves.csv};
+To make the leisure associations more intuitive, we used ordinal models for
+three selected endline activities and estimated the probability of doing each
+at least monthly (response $\geq 5$). We averaged predictions over participants'
+observed characteristics and compared index scores at the 5th and 95th
+percentiles (\texttt{review\_leisure\_probability\_curves.csv};
 contrasts in \texttt{review\_leisure\_probability\_contrasts.csv}). The adjusted
-probability increased with the index for all three activities
-(Table~\ref{tab:leisure-probabilities}); a binary at-least-monthly threshold
-model gave consistent estimates
+probability was higher at the 95th percentile for all three activities
+(Table~\ref{tab:leisure-probabilities}); a model that directly compared at
+least monthly activity with less frequent activity gave consistent estimates
 (\texttt{review\_leisure\_monthly\_binary\_sensitivity.csv}).
 
 \begin{table}[htbp]
@@ -621,13 +649,14 @@ but just outside the conventional 5\% threshold in the longer window.
 	\end{flushleft}
 \end{table}
 
-\subsection{Heterogeneity}
+\subsection{Differences between demographic groups}
 Adjusted subgroup estimates were $156$, $306$, $239$, and $446$ kg per SD for
 ages 18--29, 30--44, 45--64, and 65+, respectively. The oldest-group estimate
 was imprecise (95\% CI: $-783$ to $1,675$). Interactions were not statistically
 significant for gender ($p=0.143$) or major-city residence ($p=0.358$).
 The formal joint test of the three composite-by-age-band interaction terms was
-also not statistically significant ($F_{3,4232}=1.15$, $p=0.329$).
+also not statistically significant ($F_{3,4232}=1.15$, $p=0.329$). The
+estimates and their uncertainty are shown in Figure~\ref{fig:si-heterogeneity}.
 
 \begin{figure}[htbp]
 	\centering
@@ -635,6 +664,7 @@ also not statistically significant ($F_{3,4232}=1.15$, $p=0.329$).
 	\caption{Fully adjusted digital-practice gradients by age group, gender, and
 		major-city residence. Points show subgroup coefficients and HC3 95\%
 		confidence intervals.}
+	\label{fig:si-heterogeneity}
 \end{figure}
 
 \section{Cross-stream comparison and additional reviewer analyses}
@@ -683,12 +713,12 @@ confirmation.
 \subsection{Robustness of the sociality signature to household composition and life stage}
 The communicative gradient was positive among participants without children and
 within each adequately powered age band, although its magnitude varied and was
-largest at ages 30--44 (Table~\ref{tab:sociality-strata}). In formal moderation
-tests it did not differ by the presence of children ($p=0.56$). The
+largest at ages 30--44 (Table~\ref{tab:sociality-strata}). A formal test found
+no clear difference by the presence of children ($p=0.56$). The
 communicative and social-media gradients were also not concentrated among the
 youngest participants; both were weaker among 18--29-year-olds than at older
 ages (communicative-by-young interaction $-233$ kg, $p=0.001$; social-media-by-young
-$-138$ kg, $p=0.044$), indicating the pattern is not a young-adult phenomenon.
+$-138$ kg, $p=0.044$). The positive association was not confined to the youngest group.
 
 \begin{table}[htbp]
 	\centering
@@ -711,8 +741,9 @@ $-138$ kg, $p=0.044$), indicating the pattern is not a young-adult phenomenon.
 		\bottomrule
 	\end{tabular}
 	\begin{flushleft}\footnotesize
-		Note: Fully adjusted (M5) HC3 estimates; the stratifying covariate is omitted
-		within its strata. The 65+ band ($N=17$) was too small to fit. Exploratory.
+		Note: Fully adjusted (M5) HC3 estimates. The child indicator is omitted
+		within child strata; continuous age remains in the age-stratified models.
+		The 65+ band ($N=17$) was too small to fit. Exploratory.
 	\end{flushleft}
 \end{table}
 
@@ -736,7 +767,7 @@ The association of observed spending as a share of disposable income with the
 index was uncertain ($p=0.15$); this does not establish that the budget share is
 unchanged.
 A savings proxy (disposable income minus observed spending) was likewise not
-significantly related to the index ($p=0.48$), and emissions per 100,000 SEK of
-disposable income rose only marginally ($p=0.05$).
+significantly related to the index ($p=0.48$). The association with emissions
+per 100,000 SEK of disposable income was positive but uncertain ($p=0.05$).
 
 \end{document}
